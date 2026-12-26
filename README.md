@@ -1,17 +1,14 @@
 # Luther
 
-Luther is a human-in-the-loop instruction manual for the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-luther/). **It applies RHA’s own Patrons to the task of understanding RHA.**
+Luther is the companion app to [Constellation](https://github.com/andyfunke/constellation). It runs in your AI assistant and explains the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-luther/) using the work you already have open.
 
-If you use RHA through your AI assistant, you can learn it in the same conversation where you use it. Bring a problem, a draft, a test result or a decision you’re facing. Your assistant can use the context you’ve already given it to explain the relevant part of RHA, follow your questions and put the explanation to work on the original problem.
+Ask Luther about a test, a design decision, or a result you didn’t expect. For example, if a customer received the wrong bill even though every test passed, Luther can help you check whether the tests counted printed pages or physical sheets.
+
+To build software from an approved Jacquard specification, follow the [Constellation installation and build instructions](https://github.com/andyfunke/constellation#constellation). Its `chiron-constellation` skill coordinates the build, from generating tests and code through checking and delivering the assembled software.
 
 [Read the compendium](https://andyfunke.github.io/rha-luther/) · [Inspect the skill](skills/luther/SKILL.md) · [Browse the subject index](skills/luther/references/index.md) · [Download the repository](https://github.com/andyfunke/luther-skill/archive/refs/heads/main.zip)
 
-## Jacquard’s Loom
-
-[Jacquard’s Loom](https://andyfunke.github.io/rha-luther/article-loom.html) is the local desktop harness for developing and verifying software with local AI. **Current development · Incomplete.** The desktop workshop and the end-to-end construction runner have separate platform requirements.
-
-- [Install the desktop workshop on a MacBook](https://andyfunke.github.io/rha-luther/article-loom-mac.html)
-- [Connect a local model such as Gemma and verify both inference and delivery](https://andyfunke.github.io/rha-luther/article-loom-local.html)
+[Jacquard’s Loom](https://andyfunke.github.io/rha-luther/article-loom.html) is a separate desktop app still in development.
 
 ## Try it in one conversation
 
