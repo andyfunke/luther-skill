@@ -2,7 +2,7 @@
 
 Use this when the reader is considering explicit alternatives. It is a small independent application of the Archimedes idea in Luther. The helper does not call Constellation or infer predictions from prose.
 
-Run `python scripts/luther.py compare references/dispatch.json` from the skill directory. In the example a single damaged part agrees with both imagined policies. Two boxes containing one damaged part each also agree. A single box containing two damaged parts distinguishes the policies. In conversation, show the box. The reader rarely needs the matrix.
+Run `python scripts/luther.py compare examples/comparison/dispatch.json` from the skill directory. In the example a single damaged part agrees with both imagined policies. Two boxes containing one damaged part each also agree. A single box containing two damaged parts distinguishes the policies. In conversation, show the box. The reader rarely needs the matrix.
 
 Supply a JSON object with a predictions map of hypothesis names to example-to-outcome maps. All hypotheses must predict every example. An optional observed map names example outcomes already established. Keep conjectures separate from observations. Use simple labels or JSON values with consistent units. Unknowns are omitted from observed. JSON null counts as an actual outcome.
 

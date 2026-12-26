@@ -1,34 +1,98 @@
 # Luther
 
-An agent skill for reading [Luther, the interactive RHA compendium](https://andyfunke.github.io/rha-luther/) with your own AI assistant. Bring a question, a decision, a draft or a problem you already understand. Luther uses it to explain an idea from RHA and follows the conversation wherever it becomes useful.
+Luther is a human-in-the-loop instruction manual for the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-luther/). **It applies RHA’s own Patrons to the task of understanding RHA.**
 
-## Start a conversation
+If you use RHA through your AI assistant, you can learn it in the same conversation where you use it. Bring a problem, a draft, a test result or a decision you’re facing. Your assistant can use the context you’ve already given it to explain the relevant part of RHA, follow your questions and put the explanation to work on the original problem.
 
-If your assistant can read GitHub, paste this into a new chat.
+[Read the compendium](https://andyfunke.github.io/rha-luther/) · [Inspect the skill](skills/luther/SKILL.md) · [Browse the subject index](skills/luther/references/index.md) · [Download the repository](https://github.com/andyfunke/luther-skill/archive/refs/heads/main.zip)
 
-> Use [Luther](https://github.com/andyfunke/luther-skill/blob/main/skills/luther/SKILL.md) as a reading guide for this conversation. Begin with a decision from my work if you know one. Otherwise show me a concrete example of something I can already determine before asking an AI to generate it.
+## Try it in one conversation
 
-If your assistant cannot access the link, [download the repository](https://github.com/andyfunke/luther-skill/archive/refs/heads/main.zip) and supply the `skills/luther` folder to a compatible assistant. A chat link on its own does not install anything.
+Paste this into an assistant that can read web links. Replace the final question with your own.
+
+> Use the Luther reading skill for this conversation. Read https://raw.githubusercontent.com/andyfunke/luther-skill/main/skills/luther/SKILL.md and consult https://andyfunke.github.io/rha-luther/ as needed. My tests all pass, but a customer still received the wrong bill. What could the tests have missed?
+
+This uses the instructions for the current chat. For repeated use, install the skill once.
 
 ## Install for repeated use
 
-For an agent that supports the Agent Skills format, install the folder [skills/luther](skills/luther) with its contents intact. In Codex, you can ask the skill installer to install `https://github.com/andyfunke/luther-skill/tree/main/skills/luther`. Start a new session after installation and invoke `$luther`.
+**Codex.** Ask Codex to install the skill from its directory on GitHub.
 
-Examples
+```text
+Use the skill installer to install https://github.com/andyfunke/luther-skill/tree/main/skills/luther
+```
 
-- `$luther We have ten tests and they all pass. Why is our customer still getting the wrong bill?`
-- `$luther Help me figure out which part of this review process I can specify once and reuse.`
-- `$luther I understand the difference between code and tests. Where does Archimedes enter?`
-- `$luther Give me a one-paragraph explanation of Superlativity in terms of editing an essay.`
+Start a new session after installation. Invoke Luther with a question or attach a document you want to discuss.
 
-## What the skill does
+```text
+$luther Walk me through this specification. Which choices have I already settled?
+```
 
-Lovelace chooses a useful continuation from the reader’s present question. Hecate identifies the distinctions worth preserving. Janus supplies competing readings. Archimedes looks for an observation that separates them. Daedalus identifies a missing condition when the available information cannot settle the question. Megistus applies the idea back to the original work. Ariadne helps locate a mistaken assumption when the reader corrects it.
+**Other compatible agents.** Give the host’s skill installer the [skills/luther directory](skills/luther). For a manual installation, extract the repository ZIP and copy that entire directory into the host’s skills directory. Keep SKILL.md, agents, references, examples and scripts together.
 
-These procedures compose as needed inside the reader’s existing assistant. There is no compulsory syllabus, progress score, background service or separate model. A one-sentence question can receive a one-sentence answer.
+**Offline reading.** The skill includes 182 reference entries. If your assistant can open local files but cannot install skills, give it [SKILL.md](skills/luther/SKILL.md) and access to the extracted references folder. Ask it to use the local copy. The live website is optional for this workflow.
 
-## Offline use and evidence
+## Why use the skill?
 
-The skill bundles [182 reference entries](skills/luther/references/index.md) from the [pinned compendium](https://github.com/andyfunke/rha-luther/tree/cfd434f3c57f1109438cb1817071f3640ece3acb). Public article links can change after this revision. The skill has no external runtime dependencies for ordinary reading. The optional local helper uses Python 3.10 or newer and the standard library. It searches the bundled material or compares predictions supplied by the reader. It performs no network access and records no session history. Your assistant’s own privacy, memory and tool settings still apply.
+The compendium explains the subject. The skill helps your assistant decide **which explanation would change what you can do next**. You provide the goal and judge whether an example applies. A correction can change the next step immediately.
 
-See the [worked conversations](skills/luther/references/conversations.md) and [finite comparison example](skills/luther/references/comparison.md). To check the package, run `python -B -m unittest discover -s tests` from the repository root. The tests cover the reference snapshot and helper operations. Actual teaching quality depends on the assistant and reader.
+Consider a print shop whose automated billing checks all pass.
+
+> **Reader** — The customer sent three pages. We charged 21 cents. What did we miss?
+>
+> **Luther** — At seven cents per page, 21 cents is correct. At seven cents per physical sheet, three duplex pages cost 14 cents. Which unit did the customer agree to?
+>
+> **Reader** — We already settled that. The contract says sheets. Both functions pass their tests.
+>
+> **Luther** — Then check what the billing function received. Both 2 and 3 are valid integer inputs. If the caller passed the original page count instead of the calculated sheet count, each function can pass its own tests while the customer gets the wrong bill. A one-page order hides the difference. Run the three-page order through the actual caller.
+
+The reader’s correction settles the specification question. The assistant can now move directly to the handoff between components. The same exchange introduces [SpecGen](https://andyfunke.github.io/rha-luther/article-specgen.html), [discrimination](https://andyfunke.github.io/rha-luther/article-discriminate.html) and [composition](https://andyfunke.github.io/rha-luther/article-gate4.html) through one decision.
+
+You can ask for a shorter explanation, challenge an assumption, pursue a side question or change the objective. Luther treats progress as a change in what you can distinguish, explain or apply. You choose when the question is settled.
+
+## How the Patrons teach RHA
+
+A Patron combines operations you might otherwise prompt an assistant to perform separately. Luther draws on seven of them as needed.
+
+| Patron | What it contributes to the conversation |
+|---|---|
+| [Ada Lovelace](skills/luther/references/patrons/ada) | Interpolates between what you already understand and the decision you want to make. |
+| [Triple Hecate](skills/luther/references/patrons/hecate) | Expands a question into its consequential parts and removes explanations you no longer need. |
+| [Janus](skills/luther/references/patrons/janus) | Compares plausible readings that would produce different answers. |
+| [Archimedes](skills/luther/references/patrons/archimedes) | Identifies an observation that would distinguish the readings, such as the three-page order. |
+| [Daedalus](skills/luther/references/patrons/daedalus) | Finds the missing information or capability when the available facts cannot settle the question. |
+| [Ariadne](skills/luther/references/patrons/ariadne) | Traces a discrepancy or correction to the earliest assumption it changes. |
+| [Trismegistus](skills/luther/references/patrons/megistus) | Turns the explanation into a concrete action and checks it against your original objective. |
+
+The assistant uses these procedures within the skill. No separate Patron installations, agent swarm or fixed curriculum are required.
+
+## Repository guide
+
+| Directory | Contents |
+|---|---|
+| [Skill entry](skills/luther) | Agent instructions and host metadata |
+| [Foundations](skills/luther/references/foundations) | RHA family, principles and terminology |
+| [Patrons](skills/luther/references/patrons) | Profiles, individual operations and exchanges |
+| [Construction](skills/luther/references/construction) | Generation, specification, contracts, TestGen and ArtifactGen |
+| [Constellation](skills/luther/references/constellation) | Operation, continuation and ports grouped by actor |
+| [Verification](skills/luther/references/verification) | Judgments, evidence, controls and recorded experiments |
+| [Research](skills/luther/references/research) | Investigations, representation and open proposals |
+| [Applications](skills/luther/references/applications) | Hypothetical commissions and selection of procedures |
+| [Luther](skills/luther/references/luther) | Construction of the compendium and Quipu references |
+| [Examples](skills/luther/examples) | [Worked conversations](skills/luther/examples/dialogue/conversations.md) and a [finite comparison](skills/luther/examples/comparison/comparison.md) |
+| [Scripts](skills/luther/scripts) and [tests](tests) | Optional local lookup, comparison and package checks |
+
+Each reference record retains its subject identity, original status, source references, related topics and public article URL. The [bundled snapshot](https://github.com/andyfunke/rha-luther/tree/cfd434f3c57f1109438cb1817071f3640ece3acb) is fixed. The online compendium can evolve independently.
+
+## Optional local tools
+
+Ordinary reading requires no Python setup. The helper uses Python 3.10 or later and the standard library. From the repository root, run any of the following.
+
+```sh
+python skills/luther/scripts/luther.py find "recipient effect"
+python skills/luther/scripts/luther.py read archimedes
+python skills/luther/scripts/luther.py compare skills/luther/examples/comparison/dispatch.json
+python -B -m unittest discover -s tests
+```
+
+The comparison tool finds a smallest set of examples that separates the supplied predictions. It cannot establish that those predictions are true or that a reader has understood an explanation. The local helper makes no network requests and stores no conversations. Your assistant’s own privacy, permissions and memory settings still apply.

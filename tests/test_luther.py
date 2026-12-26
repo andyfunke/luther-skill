@@ -5,7 +5,7 @@ import itertools
 
 root=Path(__file__).resolve().parents[1]/'skills'/'luther'
 sys.path.insert(0,str(root/'scripts'))
-from luther import compare, find, records
+from luther import compare, find, records, read_topic
 
 
 class Luther(unittest.TestCase):
@@ -20,6 +20,20 @@ class Luther(unittest.TestCase):
             self.assertEqual(set(r['sources']),set(t['sources']))
             self.assertTrue(set(t['related'])<=ids)
             self.assertTrue(r['url'].endswith('article-'+t['id']+'.html'))
+
+    def test_direct_read(self):
+        self.assertEqual(read_topic("ada")["topic"]["id"], "ada")
+        for key in ["not-a-topic", "../dispatch", "*"]:
+            with self.assertRaises(ValueError):
+                read_topic(key)
+
+    def test_index(self):
+        import re
+        index = (root/"references/index.md").read_text(encoding="utf-8")
+        paths = re.findall(r"\]\(([^)]+[.]json)\)",index)
+        paths=[x for x in paths if "://" not in x]
+        self.assertEqual(len(paths),182)
+        self.assertEqual({root/"references"/p for p in paths},set((root/"references").rglob("*.json")))
 
     def test_search(self):
         for q,key in [('Superlative Echoance','harmonic'),('recipient effect','recipient'),
@@ -37,7 +51,7 @@ class Luther(unittest.TestCase):
             self.assertNotEqual(r,pairs[b,a])
 
     def test_box(self):
-        data=json.loads((root/'references/dispatch.json').read_bytes())
+        data=json.loads((root/'examples/comparison/dispatch.json').read_bytes())
         case='two damaged parts in one box'
         self.assertEqual(compare(data)['separating_examples'],[case])
         data['observed'][case]=2

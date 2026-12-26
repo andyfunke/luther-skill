@@ -9,9 +9,17 @@ ROOT = Path(__file__).resolve().parents[1] / 'references'
 
 
 def records():
-    with (ROOT / 'topics.jsonl').open(encoding='utf-8') as stream:
-        for line in stream:
-            yield json.loads(line)
+    for path in sorted(ROOT.rglob('*.json')):
+        yield json.loads(path.read_bytes())
+
+
+def read_topic(topic_id):
+    if not re.fullmatch(r'[a-z0-9-]+', topic_id):
+        raise ValueError('Invalid topic ID')
+    paths = list(ROOT.rglob(topic_id + '.json'))
+    if len(paths) != 1:
+        raise ValueError('Expected one topic. Use find to search.')
+    return json.loads(paths[0].read_bytes())
 
 
 def words(s):
@@ -80,9 +88,7 @@ def main():
         if args.op=='find':
             out=find(args.value)
         elif args.op=='read':
-            out=next((r for r in records() if r['topic']['id']==args.value),None)
-            if out is None:
-                raise ValueError('Unknown topic ID. Use find to search.')
+            out=read_topic(args.value)
         else:
             out=compare(json.loads(Path(args.value).read_text(encoding='utf-8-sig')))
     except (OSError, ValueError) as e:
