@@ -1,0 +1,17 @@
+{
+  "predictions": {
+    "One replacement per shipment": {
+      "one damaged part": 1,
+      "two damaged parts in one box": 1,
+      "two boxes with one each": 2
+    },
+    "One replacement per part": {
+      "one damaged part": 1,
+      "two damaged parts in one box": 2,
+      "two boxes with one each": 2
+    }
+  },
+  "observed": {
+    "one damaged part": 1
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Luther"
+  short_description: "Explore RHA through the reader’s own problems"
+  default_prompt: "Use $luther to explore RHA through a decision in my own work."
