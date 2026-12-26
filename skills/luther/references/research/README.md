@@ -20,7 +20,6 @@
 
 ## Representation
 
-- [Loom Notation](representation/notation.json) — A proposed representation for dispatching LLM work. It aims to reduce what the recipient has to infer and to make repeated transformations mechanical.
 - [Multipropositional assembly](representation/assembly.json) — An assertion can contain several related assertions, which may themselves resolve recursively into identifiable obligations. Explicit relationships can narrow the space of plausible interpretations.
 - [Notation density](representation/density.json) — Useful information per unit of representation. Semantic compaction asks how economically a particular receiver retains consequential distinctions. Superlative generation asks whether the resulting job advances the outcome.
 - [Fabrication jig](representation/jig.json) — A reusable construction guide fixes settled relationships so a worker has fewer ways to produce an invalid arrangement. Jig is the proposed workshop function for composing such guides.

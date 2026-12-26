@@ -1,6 +1,6 @@
 # Luther subject index
 
-182 reference entries from the [RHA compendium snapshot](https://github.com/andyfunke/rha-luther/blob/cfd434f3c57f1109438cb1817071f3640ece3acb/agent/graph.json). Open a local record for the definition, procedure, example, status, source references and links to related IDs. Live articles can change independently.
+182 reference entries from the [RHA compendium snapshot](https://github.com/andyfunke/rha-luther/blob/be3c285af46890f679afa2f993d996c9a5452a54/agent/graph.json). Open a local record for the definition, procedure, example, status, source references and links to related IDs. Live articles can change independently.
 
 ## applications/cases
 
@@ -14,7 +14,9 @@
 ## constellation/operation
 
 - [Constellation](constellation/operation/constellation.json) · Released package
-- [Jacquard’s Loom](constellation/operation/loom.json) · Product specification
+- [Jacquard’s Loom](constellation/operation/loom.json) · Current development · Incomplete
+- [MacBook installation for Jacquard’s Loom](constellation/operation/loom-mac.json) · Current development · Incomplete
+- [Using and verifying local intelligence in Loom](constellation/operation/loom-local.json) · Current development · Incomplete
 - [Workshop](constellation/operation/workshop.json) · Operating mode
 - [One-shot factory](constellation/operation/factory.json) · Operating mode
 - [Rail](constellation/operation/rail.json) · Wrapper instruction
@@ -244,7 +246,6 @@
 
 ## research/representation
 
-- [Loom Notation](research/representation/notation.json) · Research
 - [Multipropositional assembly](research/representation/assembly.json) · Research
 - [Notation density](research/representation/density.json) · Research
 - [Fabrication jig](research/representation/jig.json) · Research
@@ -280,7 +281,6 @@
 - [Dispatch Board](verification/experiments/dispatch-board.json) · Measured example
 - [Paired corruption](verification/experiments/paired.json) · Measured example
 - [Parking repair](verification/experiments/parking.json) · Measured example
-- [Loom snapshot intake](verification/experiments/intake.json) · Local observation
 
 ## verification/judgments
 

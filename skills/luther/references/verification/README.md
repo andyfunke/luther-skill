@@ -30,7 +30,6 @@
 - [Dispatch Board](experiments/dispatch-board.json) — A stateful shipment example. Inventory starts at 24 and each group of up to four remaining units occupies one display position.
 - [Paired corruption](experiments/paired.json) — Two defects together can create or hide observations absent from either fault alone. Keep the same frozen observer across runs.
 - [Parking repair](experiments/parking.json) — A bounded exercise with a deliberately seeded cap defect and two predesigned repair candidates.
-- [Loom snapshot intake](experiments/intake.json) — The original RHA document reader and the Constellation mechanical reader recognize different contract structures.
 
 ## Judgments
 

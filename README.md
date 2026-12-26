@@ -6,6 +6,13 @@ If you use RHA through your AI assistant, you can learn it in the same conversat
 
 [Read the compendium](https://andyfunke.github.io/rha-luther/) · [Inspect the skill](skills/luther/SKILL.md) · [Browse the subject index](skills/luther/references/index.md) · [Download the repository](https://github.com/andyfunke/luther-skill/archive/refs/heads/main.zip)
 
+## Jacquard’s Loom
+
+[Jacquard’s Loom](https://andyfunke.github.io/rha-luther/article-loom.html) is the local desktop harness for developing and verifying software with local AI. **Current development · Incomplete.** The desktop workshop and the end-to-end construction runner have separate platform requirements.
+
+- [Install the desktop workshop on a MacBook](https://andyfunke.github.io/rha-luther/article-loom-mac.html)
+- [Connect a local model such as Gemma and verify both inference and delivery](https://andyfunke.github.io/rha-luther/article-loom-local.html)
+
 ## Try it in one conversation
 
 Paste this into an assistant that can read web links. Replace the final question with your own.
@@ -82,7 +89,7 @@ The assistant uses these procedures within the skill. No separate Patron install
 | [Examples](skills/luther/examples) | [Worked conversations](skills/luther/examples/dialogue/conversations.md) and a [finite comparison](skills/luther/examples/comparison/comparison.md) |
 | [Scripts](skills/luther/scripts) and [tests](tests) | Optional local lookup, comparison and package checks |
 
-Each reference record retains its subject identity, original status, source references, related topics and public article URL. The [bundled snapshot](https://github.com/andyfunke/rha-luther/tree/cfd434f3c57f1109438cb1817071f3640ece3acb) is fixed. The online compendium can evolve independently.
+Each reference record retains its subject identity, original status, source references, related topics and public article URL. The [bundled snapshot](https://github.com/andyfunke/rha-luther/tree/be3c285af46890f679afa2f993d996c9a5452a54) is fixed. The online compendium can evolve independently.
 
 ## Optional local tools
 

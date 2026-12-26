@@ -5,7 +5,9 @@
 ## Operation
 
 - [Constellation](operation/constellation.json) — The RHA package a compatible agent loads to coordinate software construction. A Patron packages a sequence of actions a user might otherwise prompt one at a time.
-- [Jacquard’s Loom](operation/loom.json) — A proposed local operator interface for RHA. A user can commission work, inspect authority and cost, pause at an assignment boundary and recover evidence from the same run.
+- [Jacquard’s Loom](operation/loom.json) — Jacquard’s Loom is the desktop harness for building software with local AI in the RHA project. It brings the procedures described in Constellation into a project workspace. The goal is an end-to-end reliability rail from the original request through specification, generation, testing, correction and delivery. Development is ongoing and the complete shipping workflow is still under qualification.
+- [MacBook installation for Jacquard’s Loom](operation/loom-mac.json) — Yes. You can install the Loom desktop workshop on a MacBook by building the macOS disk image from source. The W1 preview release reviewed for this entry supplied a Windows executable. Check the release page for newer Mac downloads.
+- [Using and verifying local intelligence in Loom](operation/loom-local.json) — Loom can send requests to a local OpenAI-compatible inference server. Verification has two parts. Confirm which model actually processed a request, then independently check whether the resulting software meets its specification.
 - [Workshop](operation/workshop.json) — Development with unsettled decisions. A human or a model can propose a candidate before the entire architecture is known.
 - [One-shot factory](operation/factory.json) — One approved commission initiates the applicable construction, checks, repair and delivery work. The number of internal jobs is independent of the number of user commands.
 - [Rail](operation/rail.json) — An ordered sequence of operations connected by explicit inputs, returns and decisions about what can proceed.
