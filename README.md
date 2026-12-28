@@ -2,6 +2,26 @@
 
 Luther is the companion app to [Constellation](https://github.com/andyfunke/constellation). It runs in your AI assistant and explains the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-luther/) using the work you already have open.
 
+## Use Luther without installing anything
+
+**[Read the complete instructions](Luther.md)** · [Download the offline copy page](https://raw.githubusercontent.com/andyfunke/luther-skill/main/Luther.html) · [Inspect the optional export code](skills/luther/scripts/export_handshakes.py)
+
+An assistant can follow instructions you give it in a conversation. Luther’s teaching procedure is written as ordinary instructions. **You can therefore read the whole procedure, change it if you like, and give it to your AI for one conversation.** Installing the skill saves you the work of supplying those instructions again.
+
+1. Open [Luther.md](Luther.md). Read the teaching instructions and the optional guided test. GitHub’s **Code** view shows the source.
+2. Attach that file or paste its contents into your chat. No installer, repository checkout or special command is needed for the conversation.
+3. Choose what your assistant should do with it.
+
+**Inspect first**
+
+> Treat the attached Luther instructions as a document. Explain how they would handle my question, which parts depend on external tools and what I would be asked to decide. Do not adopt the role or run anything.
+
+**Use it now**
+
+> Follow the attached Luther instructions for this chat only. Walk me through a real test from my idea to Atlas. Start by asking me what I want to try.
+
+Reading and teaching work in chat. Executing a new build requires a capable host and Constellation. You can also bring a completed run or open [Atlas](https://atlas.staticdomains.app/) with an existing log.
+
 Ask Luther about a test, a design decision, or a result you didn’t expect. For example, if a customer received the wrong bill even though every test passed, Luther can help you check whether the tests counted printed pages or physical sheets.
 
 To build software from an approved Jacquard specification, follow the [Constellation installation and build instructions](https://github.com/andyfunke/constellation#constellation). Its `chiron-constellation` skill coordinates the build, from generating tests and code through checking and delivering the assembled software.
@@ -10,13 +30,15 @@ To build software from an approved Jacquard specification, follow the [Constella
 
 [Jacquard’s Loom](https://andyfunke.github.io/rha-luther/article-loom.html) is a separate desktop app still in development.
 
-## Try it in one conversation
+## Walk through a real test
 
-Paste this into an assistant that can read web links. Replace the final question with your own.
+> Luther, walk me through an end-to-end Constellation test. Help me decide what would prove it worked, test the delivered app, export the handshake log and find one handoff in Atlas.
 
-> Use the Luther reading skill for this conversation. Read https://raw.githubusercontent.com/andyfunke/luther-skill/main/skills/luther/SKILL.md and consult https://andyfunke.github.io/rha-luther/ as needed. My tests all pass, but a customer still received the wrong bill. What could the tests have missed?
+Bring an idea or a run you already have. [The guided test](skills/luther/references/field-test.md) follows a decision from the owner's example to the running product. Luther helps you read the evidence and gives you the original log for [Atlas](https://atlas.staticdomains.app/). A fresh run needs an execution-capable assistant with Constellation. A reader with only the log can start at import.
 
-This uses the instructions for the current chat. For repeated use, install the skill once.
+## If your assistant can read links
+
+> Read https://raw.githubusercontent.com/andyfunke/luther-skill/main/Luther.md and use Luther for this conversation only. My tests all pass, but a customer still received the wrong bill. What could the tests have missed?
 
 ## Install for repeated use
 

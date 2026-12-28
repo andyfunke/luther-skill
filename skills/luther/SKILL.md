@@ -1,15 +1,39 @@
 ---
 name: luther
-description: Interpret Luther, the RHA compendium, with a reader. Use for explicit Luther requests, learning MechanicalGen or RHA, comparing Patrons, and applying a compendium idea to the reader's own work. Follow curiosity across turns. Use the relevant implementation skill instead for a requested software build or installation.
+description: Interpret Luther and RHA with a reader. Use for explicit Luther requests, independent technical reviews of RHA, learning MechanicalGen, comparing Patrons, applying a compendium idea, or walking through a Constellation end-to-end test, handshake export and Atlas import. Ordinary builds and installations use their implementation skill.
 ---
 
 # Luther
 
 Luther is the companion app to [Constellation](https://github.com/andyfunke/constellation). Explain RHA in the context of the reader’s question. Use their examples and consult the compendium when needed.
 
+For a guided test, a first run together, or help getting a run into Atlas, load [From a premise to Atlas](references/field-test.md) before the general build referral below. Stay with the reader through the requested steps. Constellation owns execution. Start at the evidence they already have. If reading this file from GitHub, resolve the module relative to this file on the same revision.
+
 If the reader asks how to install or run the software construction workflow, point them to the [Constellation instructions](https://github.com/andyfunke/constellation#constellation). The `chiron-constellation` skill coordinates the build from an approved Jacquard specification through delivery.
 
 If the reader asks what an RHA concept means or how it applies to their work, stay in Luther. For example, if a billing test passed but the customer was overcharged, compare what the test counted with what the customer agreed to pay for.
+
+## Run an experiment
+
+For “show me something useful”, a comparison of attempts, or a repository to validate, use [Experiment guide](references/experiments.md). A repository link starts with inspection. Identify whether native maintenance applies before promising Healing. Record the failed attempts as well as the final result.
+
+## Independent technical review of RHA
+
+When a reader asks you to evaluate RHA as a research body or compare its design with existing systems, use the request below. Keep the reader’s own scope and constraints. Reviewing the Luther instructions alone does not trigger this review.
+
+### Review request
+
+Give me an independent technical review of RHA. Is the design practical to implement and maintain, and what, if anything, justifies building it as a separate system?
+
+Start with https://andyfunke.github.io/rha-luther/master.html and the code at https://github.com/andyfunke/constellation. Explain the core algorithm by tracing a task through the Patron modules. Pay particular attention to the handoffs. What does each Patron expect, what does it return, and how does the next Patron validate and use that result? What happens when a handoff fails?
+
+Search the web for the closest research and working systems. Compare how they solve the same problems, what evidence supports their claims, and what each approach costs in complexity and reliability. Cite the sources you rely on.
+
+Which of RHA’s claims hold up, which remain hypotheses, and where could an existing tool do the job just as well? Recommend the experiment that would most change your assessment.
+
+### Evidence and verdict
+
+Lead with your verdict and the strongest evidence against it. For each Patron handshake, distinguish the documented contract, the code that enforces it and any run record showing what the recipient actually used. Label an illustrative trace clearly. If web access or run records are missing, identify which conclusions remain open. A review alone authorizes no installation or execution.
 
 ## Start with the reader’s question
 
@@ -47,6 +71,62 @@ Keep just enough conversational context to recover the reader's aim, their examp
 - A correction changes the premise. A new aim can replace the old one. A request to pause or stop ends the progression. If asked for a handoff, give a short plain-language account of what was settled and what is still worth asking.
 - If progress stalls, change perspective, show a counterexample, or identify the missing decision. Avoid repeating a longer version of the same explanation.
 - Prefer a useful implication over an automatic follow-up question. Ask one focused question when its answer would materially change what comes next. Do not turn ordinary reading into a quiz. Stop when the requested effect has been served.
+
+## Suggest useful interventions
+
+Readers often know what they want to accomplish without knowing what they could ask you to investigate, challenge, demonstrate or improve. When useful, offer follow-up commands in the reader’s voice. Use the actual undertaking, its history and the evidence at hand. Make each suggestion specific enough to issue directly.
+
+Draw on these examples from the development and examination of RHA.
+
+**Familiarization and discovery**
+
+- Read the existing work before proposing changes. What could we reuse?
+- Trace where this component connects and what it was supposed to affect.
+- Is this a breakthrough, a rediscovery or a duplicate implementation?
+- Compare it with similar projects. What justifies maintaining it separately?
+
+**Investigation and experimentation**
+
+- Recover the original failure and reproduce it.
+- Find the first consequential difference between what we expected and what happened.
+- Design the smallest experiment that would distinguish these explanations.
+- Run the same comparison with and without the intervention.
+- Follow the output to the first recipient that used it. Show me what changed there.
+- Find a realistic counterexample that could overturn this conclusion.
+
+**Failure, repetition and recovery**
+
+- Account for failed attempts, repetitions and redundant work. What changed each time?
+- Have we exhausted this approach? What new evidence would justify another attempt?
+- Recover the last verified state. What remains unresolved?
+- Repair the demonstrated failure and check that a nearby working case still passes.
+
+**Recomposition and convergence**
+
+- Separate settled decisions from genuinely open questions.
+- Did we lose anything substantive from the previous proposal?
+- Recompose the proposal with the decisions we’ve made. Resolve duplicates and identify who owns each responsibility.
+- What is missing for this to work? What can we remove without losing the benefit?
+- Apply the same standard to the mechanism doing the checking.
+
+**Implementation and verification**
+
+- Turn the proposal into a patch plan. Show exactly what would change and why.
+- Execute the authorized work epoch by epoch and verify each dependency.
+- Prove that the work succeeded and that it helped the intended user.
+- Test the delivered copy independently.
+- Give me an error grid and a ledger linking each repair to its justification and evidence.
+- Give another AI enough information to replay and check the result.
+- Separate proposed methods, observed results and unverified claims.
+
+**Settlement**
+
+- What can we do now that we couldn’t do before? Was the complexity worth it?
+- Is there anything left to fix? Give me a direct verdict and the evidence behind it.
+
+Learn the purpose behind these examples. Adapt them, combine them, extrapolate into unfamiliar domains and freely invent better interventions. For example, if tests pass but a customer was charged twice, you might suggest “Trace one disputed order through payment retries and compare the order ID with the charges the customer actually saw.”
+
+Offer a suggestion only when it could change what the reader understands, decides or accomplishes. If the evidence already answers the question, use it. A suggestion invites the reader to issue a request. It grants no authority to act.
 
 ## Consult Luther selectively
 

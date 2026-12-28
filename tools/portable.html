@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luther · Bring your own AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#162f31;font:17px/1.55 system-ui,sans-serif}main{width:min(940px,91%);margin:auto;padding:30px 0 5em}header{border-bottom:1px solid #c6cec2;display:flex;justify-content:space-between;align-items:center;gap:1em;padding-bottom:15px}a{color:#126653;text-underline-offset:4px}small{font-weight:bold;letter-spacing:.13em;color:#865025;font-size:12px}h1,h2{font:normal clamp(40px,6vw,74px)/1.06 Georgia,serif;letter-spacing:-.05em;margin:.65em 0 .32em}h2{font-size:31px;letter-spacing:-.03em;margin-top:1.2em}p{max-width:760px;margin:.6em 0 1em}section{background:white;padding:clamp(16px,4vw,32px);border:1px solid #ced6ca;border-radius:12px;margin-top:24px}section h2{margin:0 0 .65em}button,label{cursor:pointer;font:600 15px system-ui}button{background:#14564b;color:white;border:1px solid #14564b;border-radius:6px;padding:12px 18px}button+button{background:#fff;color:#14564b}input{accent-color:#14564b;margin:0 5px 0 0}fieldset{border:none;margin:0;padding:0;display:flex;gap:15px;flex-wrap:wrap}legend{padding:0;margin-bottom:9px;font-weight:bold}textarea,pre{width:100%;border:1px solid #d2dad2;background:#f8faf7;color:#163e3b;font:15px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;border-radius:6px;margin:12px 0}textarea{height:340px;resize:vertical;display:block}pre{max-height:380px;overflow:auto}#request{height:96px;background:#fffefa;font:16px/1.45 system-ui}summary{cursor:pointer;color:#14564b;font-weight:600}footer{margin:2em 0;font-size:15px}output{display:block;min-height:26px;font-size:15px;margin-top:8px;color:#14564b}.actions{display:flex;gap:10px;flex-wrap:wrap}.hint{font-size:15px;color:#52645f}nav{display:flex;gap:12px;flex-wrap:wrap;font-size:15px} @media(max-width:560px){header{align-items:flex-start}nav{justify-content:end}#request{height:150px}button{width:100%}}
+</style></head><body><main>
+<header><small>RHA &nbsp; / &nbsp; LUTHER</small><nav><a href="https://rha.software/">Wiki</a><a href="https://github.com/andyfunke/constellation">Constellation</a><a href="https://atlas.staticdomains.app/">Atlas ↗</a></nav></header>
+<h1>Bring Luther into one chat.</h1>
+<p>Your AI can follow instructions you paste into a conversation. Luther’s teaching method fits in that message. Read it, edit it, then bring it to the assistant you already use. Nothing to install.</p>
+<section>
+<h2>What should your AI do?</h2>
+<fieldset><legend>Choose a starting point</legend>
+<label><input type="radio" name="mode" value="inspect" checked>Inspect only</label>
+<label><input type="radio" name="mode" value="ask">Ask Luther</label>
+<label><input type="radio" name="mode" value="review">Independent technical review of RHA</label>
+<label><input type="radio" name="mode" value="walk">Walk through a test</label>
+<label><input type="radio" name="mode" value="log">Use an existing log</label>
+<fieldset><legend>Run an experiment</legend>
+<label><input type="radio" name="mode" value="heal">Existing Program Healing</label>
+<label><input type="radio" name="mode" value="workshop">Workshop OneShot</label>
+<label><input type="radio" name="mode" value="onespec">Jacquard Spec OneShot</label>
+<label><input type="radio" name="mode" value="compose">Jacquard Spec Composition</label>
+</fieldset>
+</fieldset>
+<textarea id="request" aria-label="Your opening request">Read the instructions below as a document. Explain how Luther works, what the AI does, what I decide and what requires tools. Do not adopt the role or execute anything.</textarea>
+<label for="source">Full instructions · edit before copying if you wish</label>
+<textarea id="source" spellcheck="false">{{document}}</textarea>
+<div class="actions"><button id="copy">Copy for my AI</button><button id="save">Save message as Markdown</button></div>
+<output id="status" role="status"></output>
+<textarea id="manual" aria-label="Select and copy the full message" style="display:none" readonly></textarea>
+<p class="hint">Copy or save sends nothing to a service. Paste the message into your chat or attach the saved file. Both actions include exactly the two fields above, separated by a blank line. Changes stay on this page until you reload it.</p>
+</section>
+<h2>Where does the work happen?</h2>
+<p>Your AI can teach the method in chat. For a real run, an assistant with execution access uses Constellation. You settle the product rules and approve construction. Luther helps you test the delivery, export the native handshake log and find the same exchange in <a href="https://atlas.staticdomains.app/">Atlas</a>.</p>
+<details><summary>Inspect the optional export helper</summary><p>Only used from a trusted local Constellation checkout. You can also follow the manual export in the instructions above. This code is excluded from the copied message.</p><pre>{{helper}}</pre></details>
+<footer>Reading this page runs no experiment. You choose which material to share with your assistant.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const prompts={
+ heal:'Use Luther for this chat only. Here is my repository: [URL]. Validate it at a pinned revision. Show me a reproducible failure, its impact and a passing neighbor. Tell me whether native Healing applies. Start with inspection. For an authorized repair I want the patch, a finding grid and a replayable ledger including failed and redundant attempts.',
+ workshop:'Use Luther for this chat only. Show me something useful. Take the repair café idea through Workshop. Show me the decision I need to make before construction. Prove the delivered app prevents a bad checkout and permits a good one. Account for failures, retries and redundant work.',
+ onespec:'Use Luther for this chat only. Use my attached approved Jacquard specification to build locally with Constellation. Go. Verify a cross-feature rule on the delivery and show what failed, what repeated and what the result changed for the user.',
+ compose:'Use Luther for this chat only. Help me turn my idea into a Jacquard specification. Challenge one rule with a counterexample and show what changed in the draft. Stop before construction.',
+
+ inspect:el('request').value,
+ review:'Use Luther for this chat only.\n\n'+el('source').value.split('### Review request')[1].split('### Evidence and verdict')[0].trim(),
+ ask:'Use Luther for this chat only. My tests passed but the customer was overcharged. Walk me through one example of what the tests could have missed.',
+ walk:'Use Luther for this chat only. Walk me through a test from my idea to Atlas, one decision at a time. Ask what I want to try. Explain what evidence we should expect before we run anything.',
+ log:'Use Luther for this chat only. I already have a handshake log. Help me find one real exchange in Atlas. Start with the evidence I have and do not launch a new build.'
+}
+function clearResult(){el('manual').style.display='none';el('status').textContent=''}
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{el('request').value=prompts[r.value];clearResult()})
+el('request').oninput=el('source').oninput=clearResult
+const message=()=>el('request').value+'\n\n'+el('source').value
+el('copy').onclick=async()=>{
+ clearResult()
+ const text=message()
+ try{await navigator.clipboard.writeText(text);el('status').textContent='Copied. Paste into your assistant to begin.'}
+ catch{const box=el('manual');box.value=text;box.style.display='block';box.focus();box.select();el('status').textContent='Use Ctrl+C or ⌘C to copy the selected message below.'}
+}
+el('save').onclick=()=>{
+ clearResult()
+ const a=document.createElement('a')
+ a.download='Luther-chat.md'
+ a.href=URL.createObjectURL(new Blob([message()],{type:'text/markdown;charset=utf-8'}))
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ el('status').textContent='Attach Luther-chat.md to your chat.'
+}
+</script></body></html>
