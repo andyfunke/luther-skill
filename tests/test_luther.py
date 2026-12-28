@@ -13,8 +13,8 @@ class Luther(unittest.TestCase):
         all_rows=list(records())
         ids={r['topic']['id'] for r in all_rows}
         self.assertEqual(len(ids),len(all_rows))
-        self.assertEqual(len(ids),182)
-        self.assertEqual(len({r['topic']['key'] for r in all_rows}),182)
+        self.assertEqual(len(ids),204)
+        self.assertEqual(len({r['topic']['key'] for r in all_rows}),204)
         for r in all_rows:
             t=r['topic']
             self.assertEqual(set(r['sources']),set(t['sources']))
@@ -32,7 +32,7 @@ class Luther(unittest.TestCase):
         index = (root/"references/index.md").read_text(encoding="utf-8")
         paths = re.findall(r"\]\(([^)]+[.]json)\)",index)
         paths=[x for x in paths if "://" not in x]
-        self.assertEqual(len(paths),182)
+        self.assertEqual(len(paths),204)
         self.assertEqual({root/"references"/p for p in paths},set((root/"references").rglob("*.json")))
 
     def test_search(self):

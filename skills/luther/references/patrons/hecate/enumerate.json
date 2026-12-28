@@ -14,14 +14,16 @@
     "related": [
       "hecate",
       "testgen",
-      "controls"
+      "controls",
+      "rha-techno-capability"
     ],
     "referenced_by": [
       "principles",
       "hecate",
       "testgen",
       "census",
-      "actor-testgen"
+      "actor-testgen",
+      "rha-techno-capability"
     ],
     "rails": [
       "tests"
@@ -32,7 +34,8 @@
     "relations": {
       "hecate": "performed by",
       "testgen": "see also",
-      "controls": "see also"
+      "controls": "see also",
+      "rha-techno-capability": "Separate inference from the work of selecting, preserving and checking each assignment."
     },
     "revision": "822f8917563aae42f465a231204bb380e0c0a73d32c46cd6b28ba28e903fc17b"
   },
@@ -48,5 +51,6 @@
       "url": "https://github.com/andyfunke/constellation/blob/067a809e9c0c0f7eceb391f26cf2ffb3ccec5912/skills/horus/references/legis.md",
       "sha256": "98a68479961be64166e2a09b484c2b26726869436a7829ba7275878b92d39bf3"
     }
-  }
+  },
+  "glossary_name": "Enumeration"
 }

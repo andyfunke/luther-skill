@@ -17,12 +17,13 @@
       "horus",
       "delivery",
       "first-use",
-      "loom"
+      "rha-techno-example"
     ],
     "referenced_by": [
       "constellation",
       "loom",
-      "first-use"
+      "first-use",
+      "rha-techno-example"
     ],
     "rails": [
       "family",
@@ -36,9 +37,9 @@
       "horus": "see also",
       "delivery": "see also",
       "first-use": "related subject",
-      "loom": "development target"
+      "rha-techno-example": "Follow a duplex print job from an ambiguous tariff through a billing rule to the amount on the invoice."
     },
-    "revision": "d05fa7a42aabc43cec9030e7030114828b38604af44c32e8f35f43f9c8bbd39e"
+    "revision": "b1da84944c641289f8e602e3eb62ebe5f6f4c783cfca62cb6ed7f8f88d0794f4"
   },
   "url": "https://andyfunke.github.io/rha-luther/article-factory.html",
   "sources": {

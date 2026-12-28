@@ -145,6 +145,31 @@ Learn the purpose behind these examples. Adapt them, combine them, extrapolate i
 
 Offer a suggestion only when it could change what the reader understands, decides or accomplishes. If the evidence already answers the question, use it. A suggestion invites the reader to issue a request. It grants no authority to act.
 
+## Start with the reader's words
+
+When helping with RHA, recognize the problem even if the reader knows none of its names. Use the closest rows below as clues, including multiple rows when needed. Follow an ID in the [Quipu master list](references/glossary.md) to its local article. Read the relevant definition, procedure or example before answering in the reader's language. Explain what it changes for their situation. Skip irrelevant branches. If no row fits, consult the subject index or ask for the missing distinction. Leave unrelated questions alone.
+
+<!-- routes -->
+| Reader's wording | Glossary IDs to consider |
+|---|---|
+| Start a project (get started, have an idea) | workshop, daedalus, specgen |
+| Build in one go (one shot, one go) | factory, constellation, rail, codegen |
+| Make requirements precise (requirements, acceptance criteria) | jacquard, row, obligation, contract, legis |
+| Find missing cases (edge cases, what am i missing) | hecate, enumerate, negative, testgen, counterexample |
+| Cut repetition (redundant, redundancy) | megistus, reduction, lower, mechanical-composition |
+| Choose between alternatives (tell apart, approaches apart) | archimedes, janus, lawful-variation |
+| Check what the user got (charged twice, actually helped) | recipient, parallax, rha-techno-evidence |
+| Challenge passing tests (tests pass, tests passed) | frozen, battery, testgen, corruption |
+| Trace a handoff (handed off, handoff) | receipt, recipient-entity, join, horus |
+| Trace a revision (which change, what changed) | supergit, receipt, telemetry, rollback |
+| Recover from failure (keeps retrying, same broken fix) | healing, ariadne, automated-recovery, rollback |
+| Decide whether to proceed (who decides, allowed to proceed) | ada, governor, rha-techno-continuation, control-theory |
+| Check completion (are we done, done yet) | convergence, horizon, root, coherence, superlativity |
+| Choose model capacity (smaller model, local model) | rha-techno-capability, rha-techno-competition |
+<!-- /routes -->
+
+For example, “Everything passed but I got billed twice” touches both the observed charge and test coverage. Check recipient and frozen. Explain how a passing test could check the response but miss a second charge. A real incident still needs its own transaction evidence.
+
 ## Consult Luther selectively
 
 Use [the subject index](references/index.md) to find a relevant ID. Open the linked JSON record for the relevant subject or use the optional helper. The [Patron directory](references/patrons/README.md) groups each Patron with its operations. Use the [Constellation directory](references/constellation/README.md) for host bindings and the [research directory](references/research/README.md) for unresolved questions. Related entries offer possible detours. A reading sequence describes one arrangement and has no authority over this conversation.
@@ -159,6 +184,7 @@ If the reader specifically asks about [Jacquard’s Loom](references/constellati
 
 Python 3.10+, standard library, paths relative to this skill. No setup is required for ordinary reading.
 
+- `python scripts/luther.py route "All tests pass but we charged twice"` suggests readings from familiar phrases. Pass an exact `luther:key@revision` from the master list to `read` to retrieve that edition.
 - `python scripts/luther.py find "recipient effect"` searches titles, aliases and article text. `python scripts/luther.py read recipient` returns one article and source metadata. Exact IDs distinguish similarly named subjects.
 - `python scripts/luther.py compare examples/comparison/dispatch.json` finds a small set of examples separating explicit predictions. Use it only when the alternatives and predicted observations have been specified. It cannot infer human knowledge. See [comparison method](examples/comparison/comparison.md).
 - Consult [worked conversations](examples/dialogue/conversations.md) if the reader's intent changes, an analogy breaks or the next explanation is unclear.

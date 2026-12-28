@@ -19,7 +19,8 @@
       "continuation",
       "artifactgen",
       "recovery-continuation",
-      "port-ada-checkpoint"
+      "port-ada-checkpoint",
+      "rha-techno-continuation"
     ],
     "referenced_by": [
       "horizon",
@@ -32,7 +33,8 @@
       "use-stage",
       "artifactgen",
       "recovery-continuation",
-      "port-ada-checkpoint"
+      "port-ada-checkpoint",
+      "rha-techno-continuation"
     ],
     "rails": [
       "directional"
@@ -62,7 +64,8 @@
       "continuation": "see also",
       "artifactgen": "related subject",
       "recovery-continuation": "related subject",
-      "port-ada-checkpoint": "assigned operation"
+      "port-ada-checkpoint": "assigned operation",
+      "rha-techno-continuation": "Lovelace selects the next attainable effect and routes discrepancies back to the responsible decision."
     },
     "revision": "3fbfc9bfc51135e029813a55cf2f870f9977e32e53552718f5099c20284187f0"
   },
@@ -83,5 +86,6 @@
       "url": "https://github.com/andyfunke/constellation/blob/067a809e9c0c0f7eceb391f26cf2ffb3ccec5912/skills/chiron-constellation/references/constellation-lock.json",
       "sha256": "a496a51dad4817da042074d7dcb5de3e13bf13527ebd45afdf031e3513167d43"
     }
-  }
+  },
+  "glossary_name": "Ada Lovelace (Ada)"
 }

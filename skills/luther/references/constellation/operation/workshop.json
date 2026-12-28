@@ -16,14 +16,16 @@
       "horizon",
       "work-pair",
       "first-use",
-      "loom"
+      "rha-techno-workshop",
+      "rha-techno-example"
     ],
     "referenced_by": [
       "constellation",
       "loom",
       "authority",
       "first-use",
-      "loom-mac"
+      "rha-techno-workshop",
+      "rha-techno-example"
     ],
     "rails": [
       "family"
@@ -36,9 +38,10 @@
       "horizon": "see also",
       "work-pair": "usually starts with",
       "first-use": "related subject",
-      "loom": "desktop workshop"
+      "rha-techno-workshop": "Workshop develops the specification itself. An unresolved choice returns to the authority that owns it.",
+      "rha-techno-example": "Follow a duplex print job from an ambiguous tariff through a billing rule to the amount on the invoice."
     },
-    "revision": "fa266fa3dde89a2a1c0e88e88733b314150ca8ddc8cf84b095f1d33891c307a3"
+    "revision": "c8a3dbea44346bc9ed94080852abba9f63c2d7303882663702cdd164e20425b3"
   },
   "url": "https://andyfunke.github.io/rha-luther/article-workshop.html",
   "sources": {

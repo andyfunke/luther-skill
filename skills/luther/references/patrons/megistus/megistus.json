@@ -23,7 +23,9 @@
       "port-megistus-plan",
       "port-megistus-code",
       "port-megistus-root-integration-testgen",
-      "port-megistus-wire-gate"
+      "port-megistus-wire-gate",
+      "rha-techno-exchange",
+      "rha-techno-example"
     ],
     "referenced_by": [
       "patron",
@@ -36,7 +38,9 @@
       "port-megistus-plan",
       "port-megistus-code",
       "port-megistus-root-integration-testgen",
-      "port-megistus-wire-gate"
+      "port-megistus-wire-gate",
+      "rha-techno-exchange",
+      "rha-techno-example"
     ],
     "rails": [
       "tests",
@@ -69,7 +73,9 @@
       "port-megistus-plan": "assigned operation",
       "port-megistus-code": "assigned operation",
       "port-megistus-root-integration-testgen": "assigned operation",
-      "port-megistus-wire-gate": "assigned operation"
+      "port-megistus-wire-gate": "assigned operation",
+      "rha-techno-exchange": "A Patron exchange is defined by what the recipient can do with the result. Each direction has a separate duty.",
+      "rha-techno-example": "Follow a duplex print job from an ambiguous tariff through a billing rule to the amount on the invoice."
     },
     "revision": "4eb18fe22e636b1ac9afbb85e9ba339132f792f7d43cd1edf32ac22750f55d9d"
   },
@@ -90,5 +96,6 @@
       "url": "https://github.com/andyfunke/constellation/blob/067a809e9c0c0f7eceb391f26cf2ffb3ccec5912/skills/chiron-constellation/references/constellation-lock.json",
       "sha256": "a496a51dad4817da042074d7dcb5de3e13bf13527ebd45afdf031e3513167d43"
     }
-  }
+  },
+  "glossary_name": "Trismegistus (Megistus)"
 }

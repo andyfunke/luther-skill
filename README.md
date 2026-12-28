@@ -56,7 +56,11 @@ $luther Walk me through this specification. Which choices have I already settled
 
 **Other compatible agents.** Give the host’s skill installer the [skills/luther directory](skills/luther). For a manual installation, extract the repository ZIP and copy that entire directory into the host’s skills directory. Keep SKILL.md, agents, references, examples and scripts together.
 
-**Offline reading.** The skill includes 182 reference entries. If your assistant can open local files but cannot install skills, give it [SKILL.md](skills/luther/SKILL.md) and access to the extracted references folder. Ask it to use the local copy. The live website is optional for this workflow.
+**[Quipu master list](skills/luther/references/glossary.md)** groups 62 glossary definitions and the rest of the 202 wiki topics by section. The skill also preserves its separate Loom guide and two supporting articles. Use `route` for ordinary wording and `read` for an exact ID or full key@revision. In particular, “Recipient” names the party (`recipient-entity`), while `read recipient` returns the observed effect. Multiple matches are suggested readings. An empty match leaves the question open.
+
+Maintainers can edit [the categories](skills/luther/scripts/categories.json), run `python tools/build_glossary.py PATH_TO_RHA_LUTHER_CHECKOUT` with the pinned Git revision available, then run `python tools/portable.py`. The skill uses the generated table even when Python is unavailable.
+
+**Offline reading.** The skill includes 204 reference entries. If your assistant can open local files but cannot install skills, give it [SKILL.md](skills/luther/SKILL.md) and access to the extracted references folder. Ask it to use the local copy. The live website is optional for this workflow.
 
 ## Why use the skill?
 
@@ -115,6 +119,7 @@ Each reference record retains its subject identity, original status, source refe
 Ordinary reading requires no Python setup. The helper uses Python 3.10 or later and the standard library. From the repository root, run any of the following.
 
 ```sh
+python skills/luther/scripts/luther.py route "All tests pass but we charged twice"
 python skills/luther/scripts/luther.py find "recipient effect"
 python skills/luther/scripts/luther.py read archimedes
 python skills/luther/scripts/luther.py compare skills/luther/examples/comparison/dispatch.json

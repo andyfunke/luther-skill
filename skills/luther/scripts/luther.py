@@ -14,6 +14,11 @@ def records():
 
 
 def read_topic(topic_id):
+    if topic_id.startswith('luther:'):
+        for record in editions():
+            if pin(record['topic']) == topic_id:
+                return record
+        raise ValueError('Unknown key or revision')
     if not re.fullmatch(r'[a-z0-9-]+', topic_id):
         raise ValueError('Invalid topic ID')
     paths = list(ROOT.rglob(topic_id + '.json'))
@@ -26,7 +31,58 @@ def words(s):
     return re.findall(r'\w+', s.casefold())
 
 
+def pin(t):
+    return t['key'] + '@' + t['revision']
+
+
+def editions():
+    for record in records():
+        yield record
+        if 'wiki_edition' in record:
+            yield record['wiki_edition']
+
+
+def route(query):
+    """Return candidate readings. One question can touch several branches."""
+    phrase = ' '.join(words(query))
+    if not phrase:
+        raise ValueError('Supply a question or term')
+    original = phrase
+    phrase = re.sub(r'^(?:what (?:is|are)|explain|define) (?:an? |the )?', '', phrase)
+    if query.startswith('luther:'):
+        matches = [('pin', read_topic(query))]
+    else:
+        data = list(records())
+        by_id = {r['topic']['id']: r for r in data}
+        matches = []
+        for r in data:
+            t = r['topic']
+            if phrase in [' '.join(words(v)) for v in (t['id'], t['title'], *t['aliases'])]:
+                matches.append(('subject', r))
+        # In conversation "recipient" names the party. Explicit read IDs stay literal.
+        glossary = [r for r in data if phrase == ' '.join(words(r.get('glossary_name', r['topic']['title'])))]
+        if glossary:
+            matches = [('name', r) for r in glossary]
+        elif query.casefold() in by_id:
+            matches = [('id', by_id[query.casefold()])]
+        if not matches:
+            categories = json.loads(Path(__file__).with_name('categories.json').read_bytes())
+            for c in categories:
+                if any(' ' + p + ' ' in ' ' + original + ' ' for p in c['phrases']):
+                    matches.extend((c['name'], by_id[k]) for k in c['ids'])
+    results = {}
+    for reason, record in matches:
+        t = record['topic']
+        result = results.setdefault(pin(t), dict(id=t['id'], title=t['title'], pin=pin(t),
+                                                status=t['status'], url=record['url'], via=[]))
+        result['via'].append(reason)
+    return list(results.values())
+
+
 def find(query):
+    candidates = route(query)
+    if candidates:
+        return candidates
     terms = words(query)
     if not terms:
         raise ValueError("Supply a term or topic ID")
@@ -81,11 +137,13 @@ def compare(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('op', choices=['read','find','compare'])
+    parser.add_argument('op', choices=['route','read','find','compare'])
     parser.add_argument('value')
     args=parser.parse_args()
     try:
-        if args.op=='find':
+        if args.op=='route':
+            out=route(args.value)
+        elif args.op=='find':
             out=find(args.value)
         elif args.op=='read':
             out=read_topic(args.value)
