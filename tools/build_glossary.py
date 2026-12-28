@@ -23,7 +23,7 @@ def write(path, text):
     path.write_bytes((text.rstrip() + "\n").encode())
 
 
-def build(wiki):
+def build(wiki, engine):
     def source(path):
         return subprocess.check_output(["git", "-C", wiki, "show", REV + ":" + path])
 
@@ -32,7 +32,12 @@ def build(wiki):
     terms = {g["topic"]: g for g in json.loads(source("agent/glossary.json"))}
     pins = json.loads(source("master-hashkeys.json"))["entries"]
     master = source("master.html").decode()
-    categories = json.loads((SKILL / "scripts/categories.json").read_bytes())
+    from quipu import START, END, branches, flash
+    master_file = REF / 'glossary.md'
+    current = master_file.read_text('utf8')
+    if current.count(START) != 1 or current.count(END) != 1:
+        raise ValueError('Missing Quipu tree')
+    outline = current[current.index(START):current.index(END)+len(END)]
     paths = {p.stem: p for p in REF.rglob("*.json")}
     if set(paths) - topics.keys() != {"loom-mac", "loom-local"} or terms.keys() - topics.keys():
         raise ValueError("Review unmatched glossary or skill records")
@@ -44,17 +49,6 @@ def build(wiki):
         if key not in paths:
             paths[key] = REF / FOLDERS[t["section"]] / (key + ".json")
         sections.setdefault(t["section"], []).append(key)
-
-    table = ["| Reader's wording | Glossary IDs to consider |", "|---|---|"]
-    for c in categories:
-        if set(c["ids"]) - terms.keys():
-            raise ValueError(c["name"])
-        table.append("| " + c["name"] + " (" + ", ".join(c["phrases"][:2]) +
-                     ") | " + ", ".join(c["ids"]) + " |")
-    skill = SKILL / "SKILL.md"
-    before, rest = skill.read_text("utf-8").split("<!-- routes -->")
-    _, after = rest.split("<!-- /routes -->")
-    write(skill, before + "<!-- routes -->\n" + "\n".join(table) + "\n<!-- /routes -->" + after)
 
     for key, t in topics.items():
         path = paths[key]
@@ -76,6 +70,24 @@ def build(wiki):
             + SITE + "master.html# to locate the published passage when available. "
             "The section and row order are navigation aids. Follow the local link for the record. "
             "For Loom the wiki pin selects wiki_edition, while the default record is the development guide."]
+    from situations import build as qualify
+    report = qualify(engine, outline)
+    admitted = {r['values']['situation'] for r in report['leaves']}
+    current_pins = {}
+    for key, path in paths.items():
+        t = json.loads(path.read_bytes())['topic']
+        current_pins[key] = t['key'] + '@' + t['revision']
+    nodes = branches(outline, current_pins)
+    table = flash([n for n in nodes if ' / '.join(n['path']) in admitted])
+    skill = SKILL / 'SKILL.md'
+    before, rest = skill.read_text("utf-8").split("<!-- routes -->")
+    _, after = rest.split("<!-- /routes -->")
+    write(skill, before + "<!-- routes -->\n" + "\n".join(table) + "\n<!-- /routes -->" + after)
+    rows.extend(['', '## Situations', '',
+                 'Edit the tab-indented bullets here. Each path gives the reason to read a subject. '
+                 'A question mark gives examples, + requires both clues, | separates variants, '
+                 '! excludes a reading and @ points to an exact local edition. '
+                 'Read the source to preserve literal tabs.', '', '```text', outline, '```', ''])
     for heading, keys in sections.items():
         rows.extend(["", "## " + heading, ""])
         for key in sorted(keys, key=lambda k: k not in terms):
@@ -102,4 +114,5 @@ def build(wiki):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1])
+    from situations import load_engine
+    build(sys.argv[1], load_engine(sys.argv[2]))

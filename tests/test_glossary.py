@@ -57,3 +57,31 @@ class Glossary(unittest.TestCase):
             self.assertEqual(len(results), len({r['pin'] for r in results}))
         for query in ['What should I cook for dinner?', 'What next?', 'Handsome handoffs']:
             self.assertEqual(route(query), [])
+
+    def test_situations(self):
+        for question, key in [
+            ('How do I know Loom is using my local model?', 'loom-local'),
+            ('Do all these tests check the same thing?', 'megistus'),
+            ('Nobody got their repaired bike back', 'recipient'),
+            ('How do I calibrate Parallax?', 'parallax'),
+        ]:
+            self.assertEqual(find(question)[0]['id'], key)
+        for q in ['Which model of bicycle should I buy?', 'I have an idea for dinner']:
+            self.assertFalse(route(q))
+        self.assertTrue(find('recovery'))
+        for row in find('recovery'):
+            self.assertEqual(read_topic(row['pin'])['topic']['id'], row['id'])
+        both = route('All tests pass but the output went to the wrong destination and never arrived')
+        self.assertTrue({'receipt', 'frozen'} <= {r['id'] for r in both})
+
+    def test_occurrences(self):
+        from quipu import branches, flash
+        from luther import records
+        text = (skill / 'references/glossary.md').read_text('utf8')
+        pins = {r['topic']['id']: pin(r['topic']) for r in records()}
+        nodes = branches(text, pins)
+        self.assertGreater(len({n['path'] for n in nodes if 'recipient' in n['ids']}), 1)
+        self.assertIn('\n'.join(flash(nodes)), (skill / 'SKILL.md').read_text('utf8'))
+        for bad in [text.replace('\t- ', '\t\t- ', 1), text.replace(pins['recipient'], 'stale', 1)]:
+            with self.assertRaises(ValueError):
+                branches(bad, pins)

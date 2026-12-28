@@ -58,7 +58,9 @@ $luther Walk me through this specification. Which choices have I already settled
 
 **[Quipu master list](skills/luther/references/glossary.md)** groups 62 glossary definitions and the rest of the 202 wiki topics by section. The skill also preserves its separate Loom guide and two supporting articles. Use `route` for ordinary wording and `read` for an exact ID or full key@revision. In particular, “Recipient” names the party (`recipient-entity`), while `read recipient` returns the observed effect. Multiple matches are suggested readings. An empty match leaves the question open.
 
-Maintainers can edit [the categories](skills/luther/scripts/categories.json), run `python tools/build_glossary.py PATH_TO_RHA_LUTHER_CHECKOUT` with the pinned Git revision available, then run `python tools/portable.py`. The skill uses the generated table even when Python is unavailable.
+Maintain the tab-indented [situation branches](skills/luther/references/glossary.md#situations) in the master itself. Preserve the markers and use the exact local key@revision for each occurrence. The host reads the generated distinctions without running Python. The optional CLI matches finite wording clues and can miss paraphrases.
+
+To rebuild, use the [pinned Triple Hecate checkout](https://github.com/andyfunke/triple-hecate/tree/ffcc36295c8a8ea76f6a0981b4fb28809f7f371f) with Supergit on PYTHONPATH. Run `python tools/build_glossary.py WIKI_CHECKOUT HECATE_CHECKOUT`, then `python tools/portable.py`. Run `python tools/situations.py HECATE_CHECKOUT` to print the partition and its evidence. This bounded profile crosses curated object and objective pairs with evidence, outcome, scope, request and initiative. It checks coverage of the declared combinations only.
 
 **Offline reading.** The skill includes 204 reference entries. If your assistant can open local files but cannot install skills, give it [SKILL.md](skills/luther/SKILL.md) and access to the extracted references folder. Ask it to use the local copy. The live website is optional for this workflow.
 

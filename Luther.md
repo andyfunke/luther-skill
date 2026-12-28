@@ -147,25 +147,31 @@ Offer a suggestion only when it could change what the reader understands, decide
 
 ## Start with the reader's words
 
-When helping with RHA, recognize the problem even if the reader knows none of its names. Use the closest rows below as clues, including multiple rows when needed. Follow an ID in the [Quipu master list](references/glossary.md) to its local article. Read the relevant definition, procedure or example before answering in the reader's language. Explain what it changes for their situation. Skip irrelevant branches. If no row fits, consult the subject index or ask for the missing distinction. Leave unrelated questions alone.
+When helping with RHA, recognize the problem even if the reader knows none of its names. Use the closest branches below as clues, including multiple rows when needed. Follow an ID in the [Quipu master list](references/glossary.md) to its local article. Read the relevant definition, procedure or example before answering in the reader's language. Explain what it changes for their situation. Skip irrelevant branches. If no branch fits, consult the subject index or ask for the missing distinction. Leave unrelated questions alone.
+
+Use the meaning of each distinction, including in other fields and unfamiliar wording. For a definition, explain it in the reader’s terms and stop. For a judgment, separate what someone reported from what was directly observed for the same recipient, revision and scope. A missing observation leaves the effect unknown. Check the whole undertaking if only a part passed. Offer a discriminating check only when it could change an open decision. Leave settled matters closed.
 
 <!-- routes -->
-| Reader's wording | Glossary IDs to consider |
-|---|---|
-| Start a project (get started, have an idea) | workshop, daedalus, specgen |
-| Build in one go (one shot, one go) | factory, constellation, rail, codegen |
-| Make requirements precise (requirements, acceptance criteria) | jacquard, row, obligation, contract, legis |
-| Find missing cases (edge cases, what am i missing) | hecate, enumerate, negative, testgen, counterexample |
-| Cut repetition (redundant, redundancy) | megistus, reduction, lower, mechanical-composition |
-| Choose between alternatives (tell apart, approaches apart) | archimedes, janus, lawful-variation |
-| Check what the user got (charged twice, actually helped) | recipient, parallax, rha-techno-evidence |
-| Challenge passing tests (tests pass, tests passed) | frozen, battery, testgen, corruption |
-| Trace a handoff (handed off, handoff) | receipt, recipient-entity, join, horus |
-| Trace a revision (which change, what changed) | supergit, receipt, telemetry, rollback |
-| Recover from failure (keeps retrying, same broken fix) | healing, ariadne, automated-recovery, rollback |
-| Decide whether to proceed (who decides, allowed to proceed) | ada, governor, rha-techno-continuation, control-theory |
-| Check completion (are we done, done yet) | convergence, horizon, root, coherence, superlativity |
-| Choose model capacity (smaller model, local model) | rha-techno-capability, rha-techno-competition |
+- Construction / How do I turn an idea into something buildable? Key decisions remain open. Start with the intended result and work back to the first decision. → workshop, daedalus, specgen, rha-techno-workshop
+- Construction / Can the whole undertaking run in one pass? Check whether the commission and its acceptance conditions are settled before suggesting one-shot construction. → factory, constellation, rail, codegen
+- Construction / How would two people agree on what to build? Find a pair of incompatible results that the current wording would allow. → jacquard, row, obligation, contract, legis, janus
+- Verification / Which failure might we have missed? Vary one premise that can change the outcome while preserving the apparent success. → hecate, enumerate, negative, testgen, counterexample, admission
+- Verification / Do the checks teach us anything different? Compare the failures each check can detect before dropping repetitions. → megistus, reduction, lower, mechanical-composition, archimedes, minimum-suite, reduce-cases
+- Verification / What separates these alternatives? Find an observation on which the plausible explanations disagree. Preserve harmless variation. → archimedes, janus, lawful-variation, discriminate
+- Verification / Did the intended party benefit? A completed task can leave the beneficiary no better off. Identify what they can now do or observe. → recipient, parallax, rha-techno-evidence, delivery
+- Verification / Could every check pass while the result is wrong? Compare the assertion with the promised result and try a bad construction that still passes. → frozen, battery, testgen, corruption, counterexample
+- Verification / How do I measure correspondence? State the expected and forbidden effects before comparing the independent observation. → parallax, recipient, counterexample
+- Diagnosis / Did the right result reach the right caller? Distinguish sending, arrival and use. Trace one identifier through the handoff. → receipt, recipient-entity, join, horus, recipient, transfer-register
+- Diagnosis / When did a working behavior disappear? Compare the last known working revision and the first failing one under the same observation. → supergit, receipt, telemetry, rollback, epoch
+- Diagnosis / Why does a repair keep coming back? Check whether the previous correction ever worked, whether it survived and whether the symptom has another cause. → healing, ariadne, automated-recovery, rollback, recovery-test
+- Continuation / Who can authorize the next step? Check the caller, current evidence and authority before suggesting a continuation. → ada, governor, rha-techno-continuation, control-theory, continuation
+- Continuation / Has the whole undertaking succeeded? Check the original promise and the joins that separate local success from completion. → convergence, horizon, root, coherence, superlativity, gate6
+- Resources / How much intelligence does this task require? Compare sufficient capability on the same obligation before paying for extra inference. → rha-techno-capability, rha-techno-competition, paired
+- Resources / Is Loom actually running inference on this computer? Look for evidence of a request reaching the local provider. A selected connection alone cannot prove use. → loom-local, loom
+- Resources / How do I install Loom on a Mac? Distinguish the desktop application from the skill and check platform-specific prerequisites. → loom-mac, loom
+- Orientation / How do the parts of RHA fit together? Explain the family, its procedures and their exchanges through the reader’s example. → rha, patron, rra, rhsa, rha-techno-charter, rha-techno-exchange, rha-techno-example
+- Orientation / Has an explanation preserved what the reader needs? Ask which decision the reader can make after receiving the information. → rha-techno-fidelity, rha-techno-reader, recipient
+- Orientation / How does a Quipu reference work? Distinguish a stable identity, a particular revision and each place it occurs. → quipu, occurrence
 <!-- /routes -->
 
 For example, “Everything passed but I got billed twice” touches both the observed charge and test coverage. Check recipient and frozen. Explain how a passing test could check the response but miss a second charge. A real incident still needs its own transaction evidence.

@@ -1,5 +1,6 @@
 """Offline retrieval and finite discrimination for Luther. No network or session storage."""
 import argparse
+from quipu import branches, matches as match_situations
 from itertools import combinations
 import json
 from pathlib import Path
@@ -65,11 +66,23 @@ def route(query):
             matches = [('name', r) for r in glossary]
         elif query.casefold() in by_id:
             matches = [('id', by_id[query.casefold()])]
+        # Keep explicit subjects and applicable situations together. A full
+        # identifier is authoritative, while natural language can span paths.
+        pins = {k: pin(r['topic']) for k, r in by_id.items()}
+        nodes = branches((ROOT / 'glossary.md').read_text('utf8'), pins)
         if not matches:
-            categories = json.loads(Path(__file__).with_name('categories.json').read_bytes())
-            for c in categories:
-                if any(' ' + p + ' ' in ' ' + original + ' ' for p in c['phrases']):
-                    matches.extend((c['name'], by_id[k]) for k in c['ids'])
+            for node in match_situations(nodes, query):
+                matches.extend((' / '.join(node['path']), by_id[k]) for k in node['ids'])
+            explicit = []
+            for k, r in by_id.items():
+                t = r['topic']
+                for term in [t['title'], *t['aliases']]:
+                    name = ' '.join(words(term))
+                    if (len(name.split()) > 1 and len(name) > 5 and
+                            ' ' + name + ' ' in ' ' + original + ' '):
+                        explicit.append(('named subject', r))
+                        break
+            matches = explicit + matches
     results = {}
     for reason, record in matches:
         t = record['topic']
@@ -81,11 +94,9 @@ def route(query):
 
 def find(query):
     candidates = route(query)
-    if candidates:
+    if query.startswith('luther:'):
         return candidates
     terms = words(query)
-    if not terms:
-        raise ValueError("Supply a term or topic ID")
     hits = []
     for record in records():
         t = record['topic']
@@ -97,8 +108,12 @@ def find(query):
             continue
         rank = (t['id'] != query.casefold(), ' '.join(terms) not in names,
                 -sum(q in title.split() for q in terms), t['title'])
-        hits.append((rank, {k: t[k] for k in ('id', 'title', 'status')} | {'url': record['url']}))
-    return [v for _, v in sorted(hits, key=lambda x:x[0])][:10]
+        hits.append((rank, {k: t[k] for k in ('id', 'title', 'status')} |
+                     {'url': record['url'], 'pin': pin(t), 'via': ['article search']}))
+    ordered = {r['pin']: r for r in candidates}
+    for _, hit in sorted(hits, key=lambda x: x[0])[:10]:
+        ordered.setdefault(hit['pin'], hit)
+    return list(ordered.values())
 
 
 def compare(data):

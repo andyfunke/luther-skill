@@ -2,6 +2,173 @@
 
 [62 glossary terms](https://github.com/andyfunke/rha-luther/blob/d6c5e876e632cf39d490dd60fbd1e2c8e31a2db5/agent/glossary.json) across [202 wiki topics](https://github.com/andyfunke/rha-luther/blob/d6c5e876e632cf39d490dd60fbd1e2c8e31a2db5/agent/graph.json). Each row starts with the complete key@revision. Append it to https://andyfunke.github.io/rha-luther/master.html# to locate the published passage when available. The section and row order are navigation aids. Follow the local link for the record. For Loom the wiki pin selects wiki_edition, while the default record is the development guide.
 
+## Situations
+
+Edit the tab-indented bullets here. Each path gives the reason to read a subject. A question mark gives examples, + requires both clues, | separates variants, ! excludes a reading and @ points to an exact local edition. Read the source to preserve literal tabs.
+
+```text
+<!-- situations -->
+- Construction
+	- How do I turn an idea into something buildable?
+		- Key decisions remain open. Start with the intended result and work back to the first decision.
+			- ? get started | have an idea | my idea | where do i start | where to start | turn an idea | rough idea | start a project | where do i begin | rough sketch | where should i begin
+			- ! dinner | recipe | vacation
+			- @ workshop luther:e81bbae572e7c2d27964@c8a3dbea44346bc9ed94080852abba9f63c2d7303882663702cdd164e20425b3
+			- @ daedalus luther:c057cb781df32d151b51@18cce6e5b31df198deac31d72a37ee43b258c796e6e0acefdc5b933b4cc609f3
+			- @ specgen luther:2d91dd0f918ec60da595@c5cb812ab163097d95d24aca0d9ca483a3c7b9875eb023fb8263338a3ac67d1f
+			- @ rha-techno-workshop luther:0eeb8a0fbf6e527bbab6@93b55b45b9374cf786665a1c8f44f2e4b58f3e0feaefee60eaf13280ddbd5006
+	- Can the whole undertaking run in one pass?
+		- Check whether the commission and its acceptance conditions are settled before suggesting one-shot construction.
+			- ? one shot | one go | end to end | build it for me | generate the code | whole app | single pass | build automatically
+			- @ factory luther:33f00a99400d73efcf59@b1da84944c641289f8e602e3eb62ebe5f6f4c783cfca62cb6ed7f8f88d0794f4
+			- @ constellation luther:1fc2aa73c7b4514379a6@611404d7bd980956a52bdf212e97f9f920edcbbc9df930272c22c0b0bd315585
+			- @ rail luther:d43fb3d27b27e19d9e35@3dd7594e7cc916d8bf15734db44569e2d63cc37f5214fa2da5ae4a6ba23d0d67
+			- @ codegen luther:6c6fa535489567d0f069@a6e93077a94692361bf187f9935fb34b49ada7fd86a8dabf614f9d80815edcc7
+	- How would two people agree on what to build?
+		- Find a pair of incompatible results that the current wording would allow.
+			- ? requirements | acceptance criteria | write a spec | make it precise | what counts as done | turn this into a spec | vague spec | different interpretations | what does done mean
+			- @ jacquard luther:cd87aa4b2bb6f5565583@be8dd9e78337c50bd516268d057023349f99d040ff75cff14b274160da07854d
+			- @ row luther:6b72323226d0e1c8082d@6e59042ecc4f308602911ccd796bef022dfdf7336ec8aeedfc05b3e89ef6f1d4
+			- @ obligation luther:2e94c2f3b3777afe98bb@ac9fedc285a6c469f0effe6588f37b872f3cb30a5e2c33cef9c8e74bd0c94e0e
+			- @ contract luther:708913c22e16a75b335b@2ec001a7ba3329fbe80452a227b513bd6853f524cb1615beeb329e2265bf2241
+			- @ legis luther:f0221973ca2b738b358f@c87454cff156fa1bd7dc51a1748f80a9f934c3b84c6314ab9d7ed5d2c9218c9f
+			- @ janus luther:8d5f0291cf8976c025b6@f2f2bcfec1966b0d1d6d7884dbb1d93ebe541f7ba88f26d301a5c30198453c17
+- Verification
+	- Which failure might we have missed?
+		- Vary one premise that can change the outcome while preserving the apparent success.
+			- ? edge cases | what am i missing | what did we miss | what could go wrong | missing cases | prove it wrong | break my assumptions | blind spot | untested | missing scenario
+			- @ hecate luther:737829f35054a6255a99@ae515498567f2185cacbd645cdee80c2807ca19d511e681cd48e3fd4c54449a2
+			- @ enumerate luther:32ccfcefbf0538613cd0@822f8917563aae42f465a231204bb380e0c0a73d32c46cd6b28ba28e903fc17b
+			- @ negative luther:a5eb9ffcfb8a7d976611@43ab18e897a4c8d232282e3f94c9a90244d4ed978934b39e66a8c55f1d66949e
+			- @ testgen luther:d03445d67efa4d7da7d6@affb2c72463ace5b1c384acc94853eb7a466fcf91209b6a5d63e8d142378f08e
+			- @ counterexample luther:00dd9323102df47ac400@c226fff99a477e89caf41053c2c8762170975ab969c0829de2ca6352083d588a
+			- @ admission luther:413135cc96c3a3137bb9@7b77c7b0f78863e39770f4d8911d6f7b223b714eb0d926eed55304db7efd48c5
+	- Do the checks teach us anything different?
+		- Compare the failures each check can detect before dropping repetitions.
+			- ? redundant | redundancy | repetition | simplify this | remove duplicates | duplicate tests | too many tests | same thing | same distinction | overlapping checks | repetitive tests
+			- @ megistus luther:15b9d4cd024a3aa6df1f@4eb18fe22e636b1ac9afbb85e9ba339132f792f7d43cd1edf32ac22750f55d9d
+			- @ reduction luther:b54d61a6820dbc5d311e@c7e36241eced8d578d6369e4baddf2af123cb04c6936492b3826f47ba674ff95
+			- @ lower luther:0cfc64677fcd9a5f918e@d1844b4cf81dac72a3146448c0fc9d3a78f60ecb2f5f20ae0b4d05d109c91614
+			- @ mechanical-composition luther:fcb786be3dc5a36bbcf6@868548ea818bfe514c85cb7c32e9e9be405a2eef207811c64649bde506ada2bb
+			- @ archimedes luther:96319f355f8fa0166438@d154e0513980581d32a6b3cc240363b46d7f1f59664ca57528e8eee41d9d6d7b
+			- @ minimum-suite luther:6dd1b225efb16b079b99@61bdf506e43361eaa7d4a86d711f54d286b134ed035f99327affeccea8af6938
+			- @ reduce-cases luther:4232a0d525b42e242c1a@d99481350cb53129699e6135b568006d1ae19ff30cf973884abd352e25fccdaa
+	- What separates these alternatives?
+		- Find an observation on which the plausible explanations disagree. Preserve harmless variation.
+			- ? tell apart | approaches apart | difference between two | two approaches | two solutions | which approach | how do i choose | decide between | look identical | distinguish them | options apart | how would i tell | tell them apart | choose between
+			- @ archimedes luther:96319f355f8fa0166438@d154e0513980581d32a6b3cc240363b46d7f1f59664ca57528e8eee41d9d6d7b
+			- @ janus luther:8d5f0291cf8976c025b6@f2f2bcfec1966b0d1d6d7884dbb1d93ebe541f7ba88f26d301a5c30198453c17
+			- @ lawful-variation luther:e875a4e9dfea95fbb86c@eadc54a91d0adaf4527652f60ea768cea6c676075510ae44b02c44e35d2c4f78
+			- @ discriminate luther:6ce15b290687b5c57a0e@282fc40ac18eabc556ff0994297e8b89713a5877f2a8a75b456e94f018177464
+	- Did the intended party benefit?
+		- A completed task can leave the beneficiary no better off. Identify what they can now do or observe.
+			- ? charged twice | actually helped | actually worked | actually received | user saw | user sees | customer got | made a difference | did it help | prove it worked | was it useful | real outcome | billed twice | whether it worked | did it work | actually get | did it make a difference | did it do anything | was it worth it | change actually helped | prove it to me | never got | nobody got | actually reach | never received | really work | got their | what good did | did it matter
+			- @ recipient luther:34d72de046b22fb799e6@43c58c7248ec1a478af14306e19e2a5460847aad8af035e1aa9d3f03f874cda8
+			- @ parallax luther:ebf8ac1a259240f28bf2@bb11ae4530d09b10d9d4a8f5c3638b33bb7a3b5a314e91906ad7a5a9bfc4dc53
+			- @ rha-techno-evidence luther:c81af141844c0009c76d@aec544f98fd2903b4ab4538f9976a162038fdc374430638b8258ca9cb96e5476
+			- @ delivery luther:424454b36103390fcb4e@8e9a33fa15529a8861d826f7f2341e934b3993eb266e8be72f1e6bb843e3af0a
+	- Could every check pass while the result is wrong?
+		- Compare the assertion with the promised result and try a bad construction that still passes.
+			- ? tests pass | tests passed | tests are green | all green | false positive | passed but | passes but | changed the tests | test suite | passed yet | passes yet | green but | passing tests
+			- @ frozen luther:0f721fc5e7ede49a5dea@d2cf2e3e532e9ff2413ec79c22b037c5be07842746c942381090f638d2c61bc1
+			- @ battery luther:b6fa5eb2c445c8808740@4074dabe6f1ea27353e8fd164f5f02322e17df8097dfb2de1c1aa50ff41b1dc8
+			- @ testgen luther:d03445d67efa4d7da7d6@affb2c72463ace5b1c384acc94853eb7a466fcf91209b6a5d63e8d142378f08e
+			- @ corruption luther:5e7f6d5a11b1ea386071@13cf668f1371f7035d40f2902377f20cb4a4f6d12fe3b8e23c98ae6a6af38479
+			- @ counterexample luther:00dd9323102df47ac400@c226fff99a477e89caf41053c2c8762170975ab969c0829de2ca6352083d588a
+	- How do I measure correspondence?
+		- State the expected and forbidden effects before comparing the independent observation.
+			- ? calibrate parallax | use parallax | prediction + observation
+			- @ parallax luther:ebf8ac1a259240f28bf2@bb11ae4530d09b10d9d4a8f5c3638b33bb7a3b5a314e91906ad7a5a9bfc4dc53
+			- @ recipient luther:34d72de046b22fb799e6@43c58c7248ec1a478af14306e19e2a5460847aad8af035e1aa9d3f03f874cda8
+			- @ counterexample luther:00dd9323102df47ac400@c226fff99a477e89caf41053c2c8762170975ab969c0829de2ca6352083d588a
+- Diagnosis
+	- Did the right result reach the right caller?
+		- Distinguish sending, arrival and use. Trace one identifier through the handoff.
+			- ? handed off | handoff | who received | who got | never arrived | lost the message | wrong caller | did it arrive | was it delivered | handshake | wrong destination | went to the wrong | sent but | wrong person
+			- @ receipt luther:e70b876226c24a71e85f@0b376df24fde0fd24ee3159eda7f7dbe1f294e6a28abc06ec53b9513b8fc3a71
+			- @ recipient-entity luther:0e62e75acbb16241ba2e@b3a6e40dd22ac72b296bb078324eb8b47a6035fe9ea969bf389fa69985239efc
+			- @ join luther:aa94f0528e75c09a2cdf@a5c735d3da7ab4a4d22c4a678c4d6465a5600a66f43ab51b521da1cb16c64fd2
+			- @ horus luther:cdeb7680cd849490e225@34e732f92a0ecf0bd52a1b1ffaae8d1b645344524861573fa64b04d0287e6861
+			- @ recipient luther:34d72de046b22fb799e6@43c58c7248ec1a478af14306e19e2a5460847aad8af035e1aa9d3f03f874cda8
+			- @ transfer-register luther:6b1d387651f3f32693c7@09f7e23574fc7894925e047fb160190c2a1a8ef1094cf6fd0842ba19e2e8f1fe
+	- When did a working behavior disappear?
+		- Compare the last known working revision and the first failing one under the same observation.
+			- ? which change | what changed | who changed | introduced the bug | broke this | last working | change history | previous version | which version | used to work | worked yesterday | stopped working
+			- @ supergit luther:e9f163bbdcd152c986a1@6750eb06463397dc202e551a75ed8b498d0c4b942432d7833423001b85030cd1
+			- @ receipt luther:e70b876226c24a71e85f@0b376df24fde0fd24ee3159eda7f7dbe1f294e6a28abc06ec53b9513b8fc3a71
+			- @ telemetry luther:c629abe025d70c7f4e2b@833410e3f47f9e6603d44d73e3277a36f5091b440b17e79c87b7edd1e8a6fa4f
+			- @ rollback luther:a2e2bcd80ef2b43ed199@6ccc2953ddfb2cfdcb0d244010428e86ceabaaa39908112ff8a73107b76c8dd1
+			- @ epoch luther:2d58909ee48f8a251400@90bd06edbff1478f6a4b2015cc327342f4c60529dc062ccc9265222b51cf983a
+	- Why does a repair keep coming back?
+		- Check whether the previous correction ever worked, whether it survived and whether the symptom has another cause.
+			- ? keeps retrying | same broken fix | same failure | same mistake | stuck in a loop | keeps failing | try again | undo the change | roll back | fix itself | repair my code | keeps repeating | keeps trying | keeps breaking | again and again | same error | keeps coming back | over and over
+			- @ healing luther:ca046d285597fa83fbb6@7205819feb874f0d1187c339720f84c88ebe829a6892ad5e528dcce9610bb40d
+			- @ ariadne luther:c6fde3950f4b7c0af212@b1f03b458a7e4d601f951458ccdee02ea91f7daae7ef75a6e52e0424eb58bca8
+			- @ automated-recovery luther:cdb3f1dd28ced645254f@59a5317fe9e4e98e0270b9bb78cec22ceee432ecd0bae635abb15263e3af1d04
+			- @ rollback luther:a2e2bcd80ef2b43ed199@6ccc2953ddfb2cfdcb0d244010428e86ceabaaa39908112ff8a73107b76c8dd1
+			- @ recovery-test luther:a14c6c2bef8dbd40bcdb@c6c507a3794f099bb7170268b30c79c1274c73418d3e0eace7655a94d0bac620
+- Continuation
+	- Who can authorize the next step?
+		- Check the caller, current evidence and authority before suggesting a continuation.
+			- ? who decides | allowed to proceed | can it continue | should we stop | resume the run | stop retrying | what runs next | who is in charge | who can approve | resume where | can we proceed
+			- @ ada luther:1be906cf2063de603952@3fbfc9bfc51135e029813a55cf2f870f9977e32e53552718f5099c20284187f0
+			- @ governor luther:be92a6e2e364a6848a88@fbf7da6b291756d177a8da5e7cc1a54c00a09861df8ec32f96b2e4afac915f7b
+			- @ rha-techno-continuation luther:492b4da06d41d2e94bdf@b5d715418bb8551dbda12a91724185f3079cd2c5d08dc0b5f1da6923e6e57e2f
+			- @ control-theory luther:fe544de2cf997e5f17b5@1b5e65a35e1e1dd15e45bb6da6e9fb071865450b9c77c4a70f80f3449b8d1177
+			- @ continuation luther:059f2c6477ca48798e43@e89610f0c2a16ea7f5f0fb7ecbbea39a083f63d46f58d20d30905abcc2dcad75
+	- Has the whole undertaking succeeded?
+		- Check the original promise and the joins that separate local success from completion.
+			- ? are we done | done yet | finished yet | how far away | what is left | what remains | good enough | met the goal | getting closer | how close are we | is it finished | anything left | ready to ship
+			- @ convergence luther:ed2b1ed459b9a72b13c1@323c1c0ca75bc55a6a502d81590449aba30b9cd094cdc9e0b265dbaa138d9978
+			- @ horizon luther:ad0d7f7e0b1ae70a7ee4@29c5770b31c16b8ecd66b6028916c5a13e0e347cbb5017019ad1ff7567203f77
+			- @ root luther:3a24dc3a8c01b7daf5e6@05166c9892acd44f7269161c46a68f111a8eb90ad15c0aa69afa630382d2378c
+			- @ coherence luther:ce7418581d14ba2f9fdf@372ca6cecafaaa92f9f2f6333c454a0b4b1ce50d5eef8b29949706c509ca0343
+			- @ superlativity luther:7eb24222e520bd7a8e01@fa91f53c10f3b00ca38b61038a69464550d02e7af808a44847c3fd33f3605f9d
+			- @ gate6 luther:36d0efdc4e553d85ed12@e481cb3cb0ef48347ac92e376280fd3045b2e0b907556dae7d71ad25957ab677
+- Resources
+	- How much intelligence does this task require?
+		- Compare sufficient capability on the same obligation before paying for extra inference.
+			- ? smaller model | local model | cheaper model | bigger model | which model | less compute | run locally | weaker model | less powerful model | smaller ai | which llm
+			- ! bicycle | car model | model train | camera | bike | vehicle
+			- @ rha-techno-capability luther:ef36fea59e8cf71901a4@bdca1dd52d2f7fc910328337b2d83f7fc634cd87d76c5c4783a56ba28ba00798
+			- @ rha-techno-competition luther:76749d515f261ed1942e@18ea483aa260f2ea34a5494314aa8ea6f7066451cb432700dd8f6d3657483f1c
+			- @ paired luther:4dcf4d4e74c3f6c69b64@a9663f0e8c0f3c47e53b318e68cef7f30a523f4b306f6066a0da3e51ddf9bb98
+	- Is Loom actually running inference on this computer?
+		- Look for evidence of a request reaching the local provider. A selected connection alone cannot prove use.
+			- ? inference locally | local inference | loom + local model | loom + locally | loom + local ai | loom + local provider
+			- @ loom-local luther:7312909f8789f9254d3a@cf3022312684c2cb15c772fdb2b28ccb3d8a02c7cd6e0c9e765c2b167c7244f1
+			- @ loom luther:af0267a2ce80e6f59377@b1243cd857c7a26312e43cc1ddcdf510cbfd1b9d8222c172484191e6f580daf0
+	- How do I install Loom on a Mac?
+		- Distinguish the desktop application from the skill and check platform-specific prerequisites.
+			- ? loom + mac | loom + macbook | loom + macos
+			- @ loom-mac luther:6ee9b09fef2643d7a460@12b68127720f0c8c1ed7ee3f84313e83d0bf265d102f5f57db51c1bfaa90ea2c
+			- @ loom luther:af0267a2ce80e6f59377@b1243cd857c7a26312e43cc1ddcdf510cbfd1b9d8222c172484191e6f580daf0
+- Orientation
+	- How do the parts of RHA fit together?
+		- Explain the family, its procedures and their exchanges through the reader’s example.
+			- ? what is rha | how does rha work | what are patrons | rha + overview
+			- @ rha luther:39602d818b9949c2d05a@81c08b88f94d1a2c80ba2e8e39736cf463873c711166bd7b2943ef0505f569a8
+			- @ patron luther:bdd389af190c012e9492@e3393abcc80ea4428c22764cfcfa0af8c9d936a9a03426b562f52dd586c10476
+			- @ rra luther:9c48ba9e0ad521661009@ca1b8d66e56c734eaf8454d61a01243f073e7e66785f6bae6805f82495e5a008
+			- @ rhsa luther:8eaffe0a9a8b178c607a@25c9eca8c0bf68369f4f74a4d5aa062e262cf424b1918482001614a806751e76
+			- @ rha-techno-charter luther:33e1ac2368c3dd035607@ab51867158cff01bc5c14f1ca3b0015c23bfa318c1368eaf41bbd54ea56e0cb6
+			- @ rha-techno-exchange luther:ede704d0225666b1201a@e9110a417ccd8e111b0e36c5f7ecc5c73392fcf8f0686eee0243aeb85fe5cfa8
+			- @ rha-techno-example luther:9a645c0f69ea68813a79@4475550ba23eac848777e08936c6fd42a1bbed7719997f1f63b5fd1c55256f3e
+	- Has an explanation preserved what the reader needs?
+		- Ask which decision the reader can make after receiving the information.
+			- ? what did they understand | did they learn | lost in translation | how do i explain this
+			- @ rha-techno-fidelity luther:050a6dfbd7cb7ee48464@3894ef762526a068d56a6c6b3e1e8cb7cc470a57ddfd681852b77b8f15ec6bb5
+			- @ rha-techno-reader luther:1ce4079d83c7ee26af38@cba34767bd4ec02fc397008beb28107d4ecbb7ce90033e8b57b14cd30c989940
+			- @ recipient luther:34d72de046b22fb799e6@43c58c7248ec1a478af14306e19e2a5460847aad8af035e1aa9d3f03f874cda8
+	- How does a Quipu reference work?
+		- Distinguish a stable identity, a particular revision and each place it occurs.
+			- ? how do hashkeys work | quipu + pointer | same record | multiple occurrences
+			- @ quipu luther:3ddec6bc86af3507d3ca@7c6e60095dfa44a69f9ea4d3af1b334ed381f2aa9613adb9fcf3103e33b06220
+			- @ occurrence luther:a9aba74d96b412989f17@36b6aa89b5530a4d8852c73d74768ddd9729a972de4b6b168a01a19992b54710
+<!-- /situations -->
+```
+
+
 ## RHA family
 
 - `luther:39602d818b9949c2d05a@81c08b88f94d1a2c80ba2e8e39736cf463873c711166bd7b2943ef0505f569a8` [RHA](foundations/family/rha.json) (`rha`) — Recursive Healing Algorithm. A family of procedures that independently check results and return unmet obligations for correction.
