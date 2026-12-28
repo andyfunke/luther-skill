@@ -86,7 +86,7 @@ def build(wiki, engine):
     rows.extend(['', '## Situations', '',
                  'Edit the tab-indented bullets here. Each path gives the reason to read a subject. '
                  'A question mark gives examples, + requires both clues, | separates variants, '
-                 '! excludes a reading and @ points to an exact local edition. '
+                 '! excludes a reading @ points to an exact local edition and = binds a field to the distinctions it supports. '
                  'Read the source to preserve literal tabs.', '', '```text', outline, '```', ''])
     for heading, keys in sections.items():
         rows.extend(["", "## " + heading, ""])

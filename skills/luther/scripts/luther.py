@@ -152,11 +152,27 @@ def compare(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('op', choices=['route','read','find','compare'])
-    parser.add_argument('value')
+    parser.add_argument('op', choices=['brief','resolve','slice','batch','route','read','find','compare'])
+    parser.add_argument('value', nargs='?')
+    parser.add_argument('pointer', nargs='?')
     args=parser.parse_args()
     try:
-        if args.op=='route':
+        if args.op not in ('batch','brief') and args.value is None:
+            parser.error('Supply a value')
+        if args.op in ('resolve', 'batch', 'brief', 'slice'):
+            from evidence import Resolver
+            engine = Resolver()
+            if args.op == 'resolve':
+                out = engine.resolve(args.value)
+            elif args.op == 'slice':
+                if not args.pointer:
+                    parser.error('Supply a JSON pointer')
+                out = engine.slice(args.value, args.pointer)
+            else:
+                import sys
+                questions = json.loads(sys.stdin.buffer.read().decode('utf-8-sig'))
+                out = engine.brief(questions) if args.op == 'brief' else engine.batch(questions)
+        elif args.op=='route':
             out=route(args.value)
         elif args.op=='find':
             out=find(args.value)

@@ -4,7 +4,7 @@
 
 ## Situations
 
-Edit the tab-indented bullets here. Each path gives the reason to read a subject. A question mark gives examples, + requires both clues, | separates variants, ! excludes a reading and @ points to an exact local edition. Read the source to preserve literal tabs.
+Edit the tab-indented bullets here. Each path gives the reason to read a subject. A question mark gives examples, + requires both clues, | separates variants, ! excludes a reading @ points to an exact local edition and = binds a field to the distinctions it supports. Read the source to preserve literal tabs.
 
 ```text
 <!-- situations -->
@@ -165,6 +165,120 @@ Edit the tab-indented bullets here. Each path gives the reason to read a subject
 			- ? how do hashkeys work | quipu + pointer | same record | multiple occurrences
 			- @ quipu luther:3ddec6bc86af3507d3ca@7c6e60095dfa44a69f9ea4d3af1b334ed381f2aa9613adb9fcf3103e33b06220
 			- @ occurrence luther:a9aba74d96b412989f17@36b6aa89b5530a4d8852c73d74768ddd9729a972de4b6b168a01a19992b54710
+- Evidence fields
+	- Test admission
+		- Which checks can be admitted before a feature exists?
+			- Keep the textual screen, correction allowance and release boundary together.
+				- ? born red | born green | weak test | empty implementation | before construction + test | before construction + tests | born + writer | checker + writer | check + sent back | test + unresolved | horus born | before anything is built
+				- @ port-horus-born luther:0995c5ac9856a06bcf30@15113a8098a41512e48ce8e7b7c966e4b9daa5215db83efa00b4c077e0eae0d3
+				- = port-horus-born procedure=execution,retry,blocking,procedure
+				- @ born luther:ebd220e7d812ecd82bc5@4e8456dcf2c11ee00460d3402acb36be88efe4725049a284f4ef77a9e2f2b931
+				- = born procedure=execution,retry
+	- Continuation
+		- How is a blocked assignment parked?
+			- Retain the saved caller, the reopening conditions and the independence of other work.
+				- ? defer | deferral | branch + approval | parking + branch | blocked + saved | stuck + approval | independent work + save
+				- @ port-horus-defer luther:9d08f74ccba5631e7856@62fb45981f94044e660eb349a23c4ee8d2152e647bc8a07dd473db21310050f0
+				- = port-horus-defer definition=identity
+				- = port-horus-defer procedure=procedure,retry,blocking
+	- Delivery
+		- May we deliver this snapshot again?
+			- Recheck attempt authority and the separate downstream obligation.
+				- ? false battery | send + again | resend | unchanged + send | another attempt + delivery | release + pass | send + failed
+				- @ op-false-battery luther:26162896f537b91dbe32@1fcb14fede151479aeb291313acf6864fef347645d73f0e0e3e3730f9f5f870c
+				- = op-false-battery definition=identity
+				- = op-false-battery procedure=procedure,authority,blocking
+	- Dispatch
+		- Which sequence governed a specific job?
+			- Distinguish prescribed order from recorded execution.
+				- ? order + guide | first + guide | which step + first | test first + code first | code first | observed order | instruction order
+				- @ order-conflict luther:c4711a308dafe24b8f8f@bf925173f5257c9b3ea9b1ec4de1eb9e647e528d6e4ea95bbd8cc187d9ceb3a7
+				- = order-conflict definition=authority
+				- = order-conflict procedure=procedure,observed
+	- Experiment
+		- What does a parking fee repair establish?
+			- Keep the rate, boundary and misleading alternative together.
+				- ? car park | parking fee | parking repair | cars + price | stay + bill | parking + cap
+				- @ parking luther:da8b1d0f695b3c21e2b7@e7fbfa18bedf55fbafa311746336e6be54a822bd8efec6ad222932b9feecdcfa
+				- = parking definition=scope
+				- = parking procedure=procedure
+				- = parking example=example
+	- Experiment
+		- What did the mechanical generation run measure?
+			- Separate the generated checks from the processes and the cost boundary.
+				- ? linux + trial | linux + build | mechanical generation | subprocesses | generated tests + scopes | linux + checks
+				- @ assay luther:6db8f47d165760895075@0a6351614e0cc4a2036c5acb288d1ab4cf3af3a16c5025b6b6d373a7aea5bca3
+				- = assay definition=scope
+				- = assay procedure=procedure
+				- = assay example=example,limits
+	- Experiment
+		- Did importing a document establish eligibility?
+			- Compare recognized structure with actual executable eligibility.
+				- ? intake | old document | document + headings | diagnostic copy | cards + gaps | document + build
+				- @ intake luther:4684d13d5b82c4fd6670@9761d2665428d18d1c074f8594e4d32e5682afefad8d95b6cc7f75ca2fec2bdb
+				- = intake definition=scope
+				- = intake procedure=procedure
+				- = intake example=example,limits
+	- Experiment
+		- Do simultaneous faults interact?
+			- Preserve the reference observation and the direction of each discrepancy.
+				- ? paired corruption | simultaneous faults | two bugs | two defects | masked failures | mask + failures | gained failures
+				- @ paired luther:4dcf4d4e74c3f6c69b64@a9663f0e8c0f3c47e53b318e68cef7f30a523f4b306f6066a0da3e51ddf9bb98
+				- = paired definition=scope
+				- = paired procedure=procedure
+				- = paired example=example
+	- Experiment
+		- What survives reducing a shipment history?
+			- Distinguish the input population, the pair relation and its repeated occurrences.
+				- ? shipment + histories | shipping + rows | dispatch board | shipments + display | shipment + history
+				- @ dispatch-board luther:4e50400561b0ef7708b5@7a2ae91c6917509c112edc97d81b8b6024406e319e9a11dfe090609a21c202b6
+				- = dispatch-board definition=scope
+				- = dispatch-board procedure=procedure
+				- = dispatch-board example=example
+	- Experiment
+		- What supports a claim about changing a model prompt?
+			- Keep measurement provenance and causal limits attached to the result.
+				- ? gemma + experiment | small model + statements | small model + exercise | multipropositional | model + several | gemma + improvement
+				- @ gemma-study luther:5b7fe7604ac376a39be8@da7b0be42043a00f4e00638d281869269f93e113ddce437654841fddbad0ef9e
+				- = gemma-study definition=scope
+				- = gemma-study example=example,limits
+				- = gemma-study procedure=replication
+	- Concept
+		- Does a recurring property have value?
+			- Separate recurrence from contribution.
+				- ? harmonic | superlative echoance | rejected designs | recurring property | recurring + mistake
+				- @ harmonic luther:97e51d9adf02cb994839@de7fd870f092922b69865d2dd931e11ec612edd6f207801405d6f8f170a857fc
+				- = harmonic definition=identity
+				- = harmonic procedure=procedure
+	- Concept
+		- Who deserves credit for an existing result?
+			- Separate successful fulfillment from its cause.
+				- ? exoconvergence | already working + credit | worker + credit | file + credit | credit + earlier
+				- @ exo luther:f9d1d84faa966c770f19@e93e4345782728b006dfbd789f759b1ee4103fec38892a94cb073faaf5076383
+				- = exo definition=identity
+				- = exo procedure=procedure
+	- Experiment
+		- What did the print-shop crossing actually test?
+			- Retain the unit mismatch, neighboring control and scope of the probe.
+				- ? physical sheet | print shop | pages + billing | cents + sheet
+				- @ wiring luther:68f947a512f5a3a8e96e@916c3f55232f7a90d7ddcf440e8daed05489c9933416d6f84ff6c7cbc9cd6bbc
+				- = wiring definition=scope
+				- = wiring procedure=procedure
+				- = wiring example=example
+	- Dispatch
+		- Who establishes the cause and who can authorize correction?
+			- Distinguish a ruling from the authority to perform a repair.
+				- ? ariadne + repair | responsible epoch | ariadne audit
+				- @ port-ariadne-audit luther:bb62e08fa89656b154b8@991dbcf8e6dacc0e6e75ac6b37fcc804120c0e98e8a83b67677629d39c2f39f4
+				- = port-ariadne-audit definition=identity
+				- = port-ariadne-audit procedure=procedure,authority
+	- Dispatch
+		- What must be invalidated after a changed premise?
+			- Check both dependency sets and preserve healthy independent work.
+				- ? reopen + dependencies | changed premise | horus reopen
+				- @ port-horus-reopen luther:192280b6d18707476ac4@33ce96240e8504719f5644058a00e0a0d199cf554326451f6dcd66e8f9b073a6
+				- = port-horus-reopen definition=identity
+				- = port-horus-reopen procedure=procedure
 <!-- /situations -->
 ```
 

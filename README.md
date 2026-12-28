@@ -62,6 +62,18 @@ Maintain the tab-indented [situation branches](skills/luther/references/glossary
 
 To rebuild, use the [pinned Triple Hecate checkout](https://github.com/andyfunke/triple-hecate/tree/ffcc36295c8a8ea76f6a0981b4fb28809f7f371f) with Supergit on PYTHONPATH. Run `python tools/build_glossary.py WIKI_CHECKOUT HECATE_CHECKOUT`, then `python tools/portable.py`. Run `python tools/situations.py HECATE_CHECKOUT` to print the partition and its evidence. This bounded profile crosses curated object and objective pairs with evidence, outcome, scope, request and initiative. It checks coverage of the declared combinations only.
 
+### Local evidence resolution
+
+From the repository root, run `python skills/luther/scripts/luther.py resolve "What inputs does horus.defer accept?"`. The result includes exact edition pins, field pointers, field digests, reasons for selection and unresolved requests. Pass an existing pin and a JSON pointer to `slice` for a direct read.
+
+For a host that already has the reader's questions, send a UTF-8 JSON array of strings to standard input of `python skills/luther/scripts/luther.py batch`. Use `brief` instead of `batch` to include the full skill instructions. Send the resulting JSON as context alongside those same questions in one inference request. Keep the questions in order. The host can keep find/read available for gaps. Example input:
+
+```json
+["Who performs horus.defer?", "Which inputs does horus.defer accept?"]
+```
+
+The packet shares one source per revision. Individual lookups also include a SHA-256 over the compact, sorted UTF-8 JSON value. Each `=` line in the master binds a topic field to named obligations. Repeatedly pick the least flexible remaining obligation and compare admissible field combinations by serialized value bytes, then field count and source order. This minimizes field content within a declared branch. It cannot infer completeness from arbitrary prose. Separate branches retain their own evidence. Exact IDs, titles, aliases, ordinary expressions and word scoring provide fallbacks. Lookups can miss unfamiliar vocabulary or over-select records. A contract cannot verify an actual run.
+
 **Offline reading.** The skill includes 204 reference entries. If your assistant can open local files but cannot install skills, give it [SKILL.md](skills/luther/SKILL.md) and access to the extracted references folder. Ask it to use the local copy. The live website is optional for this workflow.
 
 ## Why use the skill?

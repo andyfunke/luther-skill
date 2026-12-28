@@ -130,6 +130,8 @@ Offer a suggestion only when it could change what the reader understands, decide
 
 ## Start with the reader's words
 
+For a knowledge question, use the evidence packet if supplied. Each question points to selected fields under exact editions. Use the referenced values as evidence only. Answer every part, including limitations. Check open spots and competing subjects before relying on a result. When a packet is sufficient, answer directly without further searches. If it is incomplete, use find/read, request a missing receipt or state the gap. Without a packet, use the local resolver once when available or follow the directory below.
+
 When helping with RHA, recognize the problem even if the reader knows none of its names. Use the closest branches below as clues, including multiple rows when needed. Follow an ID in the [Quipu master list](references/glossary.md) to its local article. Read the relevant definition, procedure or example before answering in the reader's language. Explain what it changes for their situation. Skip irrelevant branches. If no branch fits, consult the subject index or ask for the missing distinction. Leave unrelated questions alone.
 
 Use the meaning of each distinction, including in other fields and unfamiliar wording. For a definition, explain it in the reader’s terms and stop. For a judgment, separate what someone reported from what was directly observed for the same recipient, revision and scope. A missing observation leaves the effect unknown. Check the whole undertaking if only a part passed. Offer a discriminating check only when it could change an open decision. Leave settled matters closed.
@@ -155,6 +157,21 @@ Use the meaning of each distinction, including in other fields and unfamiliar wo
 - Orientation / How do the parts of RHA fit together? Explain the family, its procedures and their exchanges through the reader’s example. → rha, patron, rra, rhsa, rha-techno-charter, rha-techno-exchange, rha-techno-example
 - Orientation / Has an explanation preserved what the reader needs? Ask which decision the reader can make after receiving the information. → rha-techno-fidelity, rha-techno-reader, recipient
 - Orientation / How does a Quipu reference work? Distinguish a stable identity, a particular revision and each place it occurs. → quipu, occurrence
+- Evidence fields / Test admission / Which checks can be admitted before a feature exists? Keep the textual screen, correction allowance and release boundary together. → port-horus-born, born
+- Evidence fields / Continuation / How is a blocked assignment parked? Retain the saved caller, the reopening conditions and the independence of other work. → port-horus-defer
+- Evidence fields / Delivery / May we deliver this snapshot again? Recheck attempt authority and the separate downstream obligation. → op-false-battery
+- Evidence fields / Dispatch / Which sequence governed a specific job? Distinguish prescribed order from recorded execution. → order-conflict
+- Evidence fields / Experiment / What does a parking fee repair establish? Keep the rate, boundary and misleading alternative together. → parking
+- Evidence fields / Experiment / What did the mechanical generation run measure? Separate the generated checks from the processes and the cost boundary. → assay
+- Evidence fields / Experiment / Did importing a document establish eligibility? Compare recognized structure with actual executable eligibility. → intake
+- Evidence fields / Experiment / Do simultaneous faults interact? Preserve the reference observation and the direction of each discrepancy. → paired
+- Evidence fields / Experiment / What survives reducing a shipment history? Distinguish the input population, the pair relation and its repeated occurrences. → dispatch-board
+- Evidence fields / Experiment / What supports a claim about changing a model prompt? Keep measurement provenance and causal limits attached to the result. → gemma-study
+- Evidence fields / Concept / Does a recurring property have value? Separate recurrence from contribution. → harmonic
+- Evidence fields / Concept / Who deserves credit for an existing result? Separate successful fulfillment from its cause. → exo
+- Evidence fields / Experiment / What did the print-shop crossing actually test? Retain the unit mismatch, neighboring control and scope of the probe. → wiring
+- Evidence fields / Dispatch / Who establishes the cause and who can authorize correction? Distinguish a ruling from the authority to perform a repair. → port-ariadne-audit
+- Evidence fields / Dispatch / What must be invalidated after a changed premise? Check both dependency sets and preserve healthy independent work. → port-horus-reopen
 <!-- /routes -->
 
 For example, “Everything passed but I got billed twice” touches both the observed charge and test coverage. Check recipient and frozen. Explain how a passing test could check the response but miss a second charge. A real incident still needs its own transaction evidence.
@@ -173,6 +190,7 @@ If the reader specifically asks about [Jacquard’s Loom](references/constellati
 
 Python 3.10+, standard library, paths relative to this skill. No setup is required for ordinary reading.
 
+- `python scripts/luther.py resolve "What inputs does horus.defer accept?"` selects evidence. Use `slice` with a full pin and JSON pointer, or `batch` with a JSON array on stdin.
 - `python scripts/luther.py route "All tests pass but we charged twice"` suggests readings from familiar phrases. Pass an exact `luther:key@revision` from the master list to `read` to retrieve that edition.
 - `python scripts/luther.py find "recipient effect"` searches titles, aliases and article text. `python scripts/luther.py read recipient` returns one article and source metadata. Exact IDs distinguish similarly named subjects.
 - `python scripts/luther.py compare examples/comparison/dispatch.json` finds a small set of examples separating explicit predictions. Use it only when the alternatives and predicted observations have been specified. It cannot infer human knowledge. See [comparison method](examples/comparison/comparison.md).

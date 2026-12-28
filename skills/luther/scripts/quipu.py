@@ -21,12 +21,18 @@ def branches(text, pins):
             raise ValueError('Invalid Quipu indentation: ' + line)
         stack = stack[:len(m[1])]
         label = m[2]
-        if label.startswith(('? ', '! ', '@ ')):
+        if label.startswith(('? ', '! ', '@ ', '= ')):
             path = tuple(stack)
             if len(path) < 3:
                 raise ValueError('Missing category, question or distinction')
-            node = nodes.setdefault(path, dict(path=path, include=[], exclude=[], ids=[]))
-            if label.startswith('@ '):
+            node = nodes.setdefault(path, dict(path=path, include=[], exclude=[], ids=[], fields=[]))
+            if label.startswith('= '):
+                _, key, claim = label.split()
+                field, tags = claim.split('=')
+                if key not in node['ids'] or not all(tags.split(',')):
+                    raise ValueError('Unbound field ' + label)
+                node['fields'].append((key, field, tags.split(',')))
+            elif label.startswith('@ '):
                 _, key, pin = label.split()
                 if pins.get(key) != pin or key in node['ids']:
                     raise ValueError('Unknown, repeated or stale target ' + key)
