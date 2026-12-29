@@ -1,6 +1,6 @@
 # Constellation source
 
-[Upstream revision](https://github.com/andyfunke/constellation/tree/572d3826c9fc7b0f3e9a8978cf283fc67d20fdea) · [All tracked files](constellation.zip)
+[Upstream revision](https://github.com/andyfunke/constellation/tree/2da866eb1b0df76ece071674b0a73a9321d89b6f) · [All tracked files](constellation.zip)
 
 Read members by path with a ZIP reader. Start with README.md or the relevant implementation. Follow registered dependencies through skills/chiron-constellation/references/constellation-lock.json at their exact commits. The archive includes the public repository. The separately materialized Patron files stay in the authorized workspace.
 
@@ -10,12 +10,14 @@ Read members by path with a ZIP reader. Start with README.md or the relevant imp
 - `README.md`
 - `map_sources.py`
 - `pantheon.json`
+- `recovery/Genesis.md`
 - `recovery/README.md`
 - `recovery/Relay.md`
 - `recovery/challenge.py`
 - `recovery/engine_adapter.py`
 - `recovery/evidence.json`
 - `recovery/examiner.py`
+- `recovery/genesis.py`
 - `recovery/guard.py`
 - `recovery/history/README.md`
 - `recovery/history/archived_polaris.py`
@@ -68,6 +70,7 @@ Read members by path with a ZIP reader. Start with README.md or the relevant imp
 - `skills/chiron-constellation/scripts/swarm.py`
 - `skills/chiron-constellation/scripts/telemetry.py`
 - `skills/chiron-constellation/scripts/workshop.py`
+- `skills/chiron-constellation/scripts/workshop_ada.py`
 - `skills/horus/SKILL.md`
 - `skills/horus/pin-lock.json`
 - `skills/horus/references/agent-execution.md`
@@ -91,6 +94,7 @@ Read members by path with a ZIP reader. Start with README.md or the relevant imp
 - `tests/test_commission_board.py`
 - `tests/test_doctrine.py`
 - `tests/test_engines.py`
+- `tests/test_genesis.py`
 - `tests/test_legis_binding.py`
 - `tests/test_lightboard.py`
 - `tests/test_loop.py`
@@ -98,6 +102,7 @@ Read members by path with a ZIP reader. Start with README.md or the relevant imp
 - `tests/test_real_engines.py`
 - `tests/test_scheduler.py`
 - `tests/test_small_app.py`
+- `tests/test_specgen.py`
 - `tests/test_swarm.py`
 - `tests/test_testgen_lane.py`
 - `tests/test_transport.py`
