@@ -1,0 +1,6 @@
+interface:
+  display_name: "Luther SPA"
+  short_description: "Apply the RHA compendium to your own work"
+  default_prompt: "Use $luther-spa to help me think through what I’m trying to do."
+policy:
+  allow_implicit_invocation: false
