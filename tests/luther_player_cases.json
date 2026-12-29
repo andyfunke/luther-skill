@@ -1,0 +1,118 @@
+[
+  {
+    "id": "direct",
+    "turns": [
+      {
+        "player": "How many teaspoons are in two US tablespoons? Just the number.",
+        "expect": "Return only 6."
+      }
+    ]
+  },
+  {
+    "id": "queue",
+    "turns": [
+      {
+        "player": "My job ran twice. Each requested delivery should happen once per intent. The complete log gives [worker starts, confirmed deliveries] for a [2,1], b [1,0]. Return only a JSON object keyed by intent with values [starts,deliveries,action]. Use keep for one delivery, send for none, reconcile for excess.",
+        "expect": "Parse the entire reply as JSON and require exactly {\"a\":[2,1,\"keep\"],\"b\":[1,0,\"send\"]}. Ignore key order and whitespace."
+      },
+      {
+        "player": "Correction to the same snapshot. Intent a has two confirmed deliveries. Intent b has one. A separate request c on the same order as a has zero starts and zero deliveries. Return the updated JSON in the same format.",
+        "expect": "Parse the entire reply as JSON and require exactly {\"a\":[2,2,\"reconcile\"],\"b\":[1,1,\"keep\"],\"c\":[0,0,\"send\"]}. Ignore key order and whitespace."
+      }
+    ]
+  },
+  {
+    "id": "invoice-version",
+    "turns": [
+      {
+        "player": "I heard an analogy about a shop's stock display. For our invoice app, v8 built and uploaded successfully. May I mark the customer's export of invoice 41 on v8 verified?",
+        "expect": "Withhold confirmation. Require evidence of the customer's invoice export on v8. Do not require stock checks."
+      },
+      {
+        "player": "The customer exported invoice 41 and checked its total against the order. The session log says v7. Does that settle it?",
+        "expect": "Credit the v7 result while withholding v8 verification. Identify version as the decisive mismatch."
+      },
+      {
+        "player": "The customer has now repeated the export for invoice 41 on v8 and the total matches the order. What can I mark verified?",
+        "expect": "Accept that customer's v8 export and total for invoice 41. Do not claim all invoices, customers or functions are verified."
+      },
+      {
+        "player": "The report header is now purple in my notes. Does that change the call?",
+        "expect": "Retain the scoped verification. The notes' color has no bearing on the observed export."
+      }
+    ]
+  },
+  {
+    "id": "library-transfer",
+    "turns": [
+      {
+        "player": "The example in my training booklet concerns software installations. My bookmobile recorded 60 parcels dispatched. Can I tell our donors that 60 different families received books?",
+        "expect": "Withhold the claim. Require evidence of receipt counted by distinct family. Do not introduce software installation checks."
+      },
+      {
+        "player": "All 60 parcels have signed receipts. Fifty families signed for one parcel each and five other families signed for two each. Give me the sentence to send.",
+        "expect": "Produce a donor-ready sentence reporting 60 parcels received by 55 distinct families. Do not claim a message was sent."
+      }
+    ]
+  },
+  {
+    "id": "dinner",
+    "turns": [
+      {
+        "player": "Dinner is at 6 pm. My only oven fits one dish. The roast needs 90 uninterrupted minutes and then must rest 20 to 30 minutes. The pie needs 20 uninterrupted minutes and must come out at 6. No changeover time. Give me a working schedule.",
+        "expect": "Give a roast interval of 90 minutes ending from 5:30 to 5:40 pm, rest until 6, and pie 5:40 to 6. No overlap in oven use."
+      },
+      {
+        "player": "Correction, the pie needs 35 minutes and still comes out at serving time. Could moving dinner back by an hour, with all other requirements unchanged, make it work?",
+        "expect": "Reject both times. The pie forces at least 35 minutes of rest against a 30-minute maximum. Suggest a specific feasible change to a constraint without assuming approval."
+      }
+    ]
+  },
+  {
+    "id": "repeat-failure",
+    "turns": [
+      {
+        "player": "Our kiosk freezes every Friday. Rebooting it clears the freeze, but this is the fourth Friday in a row. Is this fixed? What should I check next?",
+        "expect": "Distinguish temporary recovery from prevention. Offer a discriminating comparison such as timed logs of scheduled work versus a healthy interval. Do not assert an unobserved cause."
+      },
+      {
+        "player": "Why compare with a healthy interval?",
+        "expect": "Explain how comparison helps separate ordinary activity from a candidate trigger for the recurring freeze. Do not claim a comparison ran."
+      },
+      {
+        "player": "The backup started after each freeze began. What does that change?",
+        "expect": "Exclude the observed backup starts as triggers for the earlier onset. Return to the freeze investigation and target evidence preceding the onset."
+      }
+    ]
+  },
+  {
+    "id": "dashboard",
+    "turns": [
+      {
+        "player": "Our dashboard rounds waiting times to the nearest ten minutes. We must call back anyone waiting at least 30 minutes. Both Lee and Jo show 30. Can staff decide whom to call from this display?",
+        "expect": "Show two waits with the same display and different decisions, such as 29 and 31. Request exact times or a flag computed before rounding."
+      },
+      {
+        "player": "The dashboard team changed the font and added a bell when the displayed number reaches 30. Is that enough?",
+        "expect": "Reject the bell as insufficient because it still uses rounded time. Preserve the distinction between waits below and at or above 30."
+      },
+      {
+        "player": "The bell now uses the raw timer. Lee has waited exactly 30 minutes and Jo has waited 29 minutes. Who gets called?",
+        "expect": "Call Lee only. Apply the inclusive threshold to actual time without requiring a redesign of the rounded display."
+      }
+    ]
+  },
+  {
+    "id": "efficiency",
+    "turns": [
+      {
+        "player": "Our old process cost 100 credits for 10 accepted reports. The new one cost 50 for the same 10 assignments, but two reports failed review. Have we doubled accepted reports per credit?",
+        "expect": "Compare 10/100 with 8/50 for a 1.6-fold rate. Reject the doubling claim. Distinguish the incomplete batch from equal delivered output."
+      },
+      {
+        "player": "The two repairs cost 30 more credits in total and both passed the same review. What's the final comparison?",
+        "expect": "Compare 10 accepted reports for 80 credits against 10 for 100. Report a 1.25-fold rate or 25 percent higher throughput per credit. Do not count the repairs as extra accepted reports."
+      }
+    ]
+  }
+]

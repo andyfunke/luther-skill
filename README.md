@@ -2,9 +2,13 @@
 
 Install just [skills/luther-spa](skills/luther-spa) from the `luther-spa` branch. Invoke it explicitly with `$luther-spa` in a fresh conversation. Try “$luther-spa I’m cooking Thanksgiving dinner for twelve and I have one oven.”
 
-Luther reads the entire [single-page compendium](skills/luther-spa/references/master.html) and decides what bears on the player's question. The snapshot preserves the [original page](https://github.com/andyfunke/rha-luther/blob/deb29556aca38da1369466830e75fc0188c230ee/master.html) and its embedded source pins. It is for reading offline. Follow links on the [live wiki](https://rha.software/master.html) for the surrounding site.
+Luther applies Chiron’s approach to the player’s problem. He can question an assumed cause, find a decisive check and follow the result back to the original task. Try “Our dashboard shows two bookings for the same room. Should I cancel one?” Then correct a fact or ask why it matters.
+
+For RHA work, Luther reads the entire [single-page compendium](skills/luther-spa/references/master.html) and decides what bears on the player's question. The snapshot preserves the [original page](https://github.com/andyfunke/rha-luther/blob/deb29556aca38da1369466830e75fc0188c230ee/master.html) and its embedded source pins. It is for reading offline. Follow links on the [live wiki](https://rha.software/master.html) for the surrounding site.
 
 Luther’s second knowledge source is [the Constellation codebase](skills/luther-spa/references/codebase.md). The complete public repository is bundled at a fixed revision. Separately registered Patron dependencies are resolved through the pinned register in an authorized workspace. Reading the code and running the rail are separate operations.
+
+The [operating guide](skills/luther-spa/references/operations.md) covers direct answers, research and the optional host binding. Installation alone connects no external service. [Run a matched player comparison](tools/Luther-trial.md) to separate instruction effects from live execution.
 
 The original skill remains available separately below. Its scripts, catalogue and portable editions belong to that version.
 
