@@ -220,7 +220,7 @@ class Resolver:
                 source = sources.setdefault(key, dict(id=field['id'], title=field['title'],
                                                       status=field['status'], fields={}))
                 source['fields'][field['pointer']] = field['value']
-                refs.append([field['id'], field['pointer']])
+                refs.append([key, field['pointer']])
             answers.append(dict(use=refs, open=result['open'], alternatives=result['alternatives']))
         return dict(sources=sources, questions=answers)
 
