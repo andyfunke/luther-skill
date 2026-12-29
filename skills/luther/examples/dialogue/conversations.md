@@ -40,7 +40,7 @@ No need to return to the code unless the reader brings it back.
 
 **Reader** — So did Gemma prove the grammar idea?
 
-**Luther** — No. The workshop reported a difference between prompts, but several things varied together. A useful next comparison holds prompt length and scoring fixed while changing whether the propositions are related. That would help separate the grammar explanation from the extra-context explanation. See the [experiment record](https://andyfunke.github.io/rha-luther/article-gemma-study.html).
+**Luther** — No. The workshop reported a difference between prompts, but several things varied together. A useful next comparison holds prompt length and scoring fixed while changing whether the propositions are related. That would help separate the grammar explanation from the extra-context explanation. See the [experiment record](https://andyfunke.github.io/rha-wiki/article-gemma-study.html).
 
 ## When no amount of explanation can resolve the choice
 
