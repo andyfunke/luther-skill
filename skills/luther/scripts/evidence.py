@@ -1,5 +1,6 @@
 """Offline, revision-bound evidence selection for Luther."""
 from collections import defaultdict
+from copy import deepcopy
 from functools import lru_cache
 from hashlib import sha256
 import json
@@ -81,6 +82,8 @@ class Resolver:
                 self.tokens[key][field] = tokens
                 for word in tokens:
                     self.index[word].add(key)
+        self.operations = sorted({normalize(r['topic']['ports']['id']) for r in self.by_pin.values()
+                                  if r['topic'].get('ports')}, key=lambda n: (-len(n), n))
         self.nodes = branches((ROOT/'glossary.md').read_text('utf8'), self.ids)
 
     def slice(self, key, pointer):
@@ -122,6 +125,15 @@ class Resolver:
         phrase = self.definition_name(query)
         if phrase in self.names:
             return sorted(self.names[phrase]), True
+        framed = re.fullmatch(
+            r'(?:what does (.+?) (?:receive|accept|emit|produce)|'
+            r'(?:who runs|who executes|which actor performs) (.+)|'
+            r'what (?:inputs|outputs) does (.+?) (?:receive|accept|emit|produce)|'
+            r'(?:what is|define) (.+?) and what are its (?:inputs|outputs))', clean)
+        if framed:
+            subject = next(name for name in framed.groups() if name)
+            if subject in self.names:
+                return sorted(self.names[subject]), True
         named = set()
         for name, pins in self.names.items():
             if (' ' in name and len(name) >= 6 and
@@ -143,14 +155,14 @@ class Resolver:
         words = normalize(query)
         return {tag for tag, pattern in ASK.items() if re.search(r'\b(?:' + pattern + r')\b', words)}
 
-    def candidates(self, query):
+    def candidates(self, query, selected=None):
         """Keep distinct readings. A shared tag never joins two different subjects."""
-        hits, exact = self.rank(query)
+        hits, exact = (selected, True) if selected else self.rank(query)
         if self.definition_name(query) and not query.startswith('luther:'):
             return [(self.by_pin[key]['topic']['title'], [(key, 'definition', {'definition'})],
                      {'definition'}) for key in hits]
-        tags = self.spots(query)
-        matched = matches(self.nodes, query)
+        tags = self._duties(query)
+        matched = [] if selected else matches(self.nodes, query)
         typed = [n for n in matched if n['fields']]
         # An operation has its own actor and ports. An overview cannot replace them.
         if 'sources' in tags and hits:
@@ -176,21 +188,128 @@ class Resolver:
             ports = {PORTS[tag] for tag in tags & set(PORTS)
                      if PORTS[tag].split('/')[-1] in topic.get('ports', {})}
             if ports:
-                fields = ports if not tags - set(PORTS) - {'definition'} else fields | ports
+                fields = ports | ({'definition'} if 'definition' in tags else set()) if not tags - set(PORTS) - {'definition'} else fields | ports
             if 'sources' in tags:
                 fields.add('sources')
             choices = [(key, field, {field}) for field in sorted(fields)]
             plans.append((topic['title'], choices, fields))
         return plans
 
+    def _subjects(self, query):
+        """Split only independently named subjects. Keep a shared predicate intact."""
+        clean = normalize(query)
+        pair = re.fullmatch(r'(?:what is the difference between|compare) (.+?) (?:and|with) (.+)', clean)
+        if pair:
+            parts = ['define ' + name for name in pair.groups()]
+            if all(self.definition_name(part) for part in parts):
+                return parts
+        parts = re.split(r'\s+and\s+(?=(?:who|what|which|how|define|explain)\b)', query, flags=re.I)
+        if len(parts) > 1 and all(self.rank(part)[1] for part in parts):
+            return parts
+        return [query]
+
+    def _duties(self, query):
+        if self.definition_name(query):
+            return {'definition'}
+        text = normalize(query)
+        # An operation's own spelling (e.g. horus.reproduce) is not a duty.
+        for name in self.operations:
+            text = re.sub(r'\b' + re.escape(name) + r'\b', ' ', text)
+        tags = self.spots(text)
+        if 'actor' in tags and 'execution' not in self.spots(re.sub(r'\bwho (?:runs|executes)\b', '', text)):
+            tags.discard('execution')
+        if tags & set(PORTS) and ' and what are its ' not in text:
+            tags.discard('definition')
+        return tags
+
+    def _read(self, query, selected=None):
+        result = self._project(query, selected)
+        requested = self._duties(query)
+        supported = set()
+        for field in result['fields']:
+            supported.update(field['covers'])
+            path = field['pointer'].removeprefix('/topic/')
+            supported.add(path)
+            for role, location in PORTS.items():
+                if location == path:
+                    supported.add(role)
+        missing = sorted(requested - supported)
+        if missing:
+            result['missing'] = missing
+            result['open'].append('No explicit field coverage for ' + ', '.join(missing) + '.')
+        return result
+
     def resolve(self, query):
         if not isinstance(query, str) or not query.strip():
             raise ValueError('Supply one question')
+        if self._personal(query):
+            return dict(fields=[], open=['Actual run needs its receipt. Documentation is insufficient.'],
+                        alternatives=[])
+        parts = self._subjects(query)
+        if len(parts) == 1:
+            return self._read(query)
+        result = dict(fields=[], open=[], alternatives=[], parts=[])
+        seen = set()
+        for part in parts:
+            answer = self._read(part)
+            addresses = []
+            for field in answer['fields']:
+                pair = (field['pin'], field['pointer'])
+                addresses.append(list(pair))
+                if pair not in seen:
+                    result['fields'].append(field)
+                    seen.add(pair)
+            for key in ('open', 'alternatives'):
+                result[key].extend(answer[key])
+            result['parts'].append(dict(question=part, use=addresses, open=answer['open']))
+        return result
+
+    @staticmethod
+    def _personal(query):
+        return re.search(r'\b(my|our|this) (own )?(run|session|execution)\b', normalize(query))
+
+    def offer(self, query):
+        """A host may request one bounded choice. No model or tool is invoked here."""
+        result = self.resolve(query)
+        if not result['open'] or self._personal(query):
+            return None
+        if 'parts' in result:
+            return {'unresolved': [part['question'] for part in result['parts'] if part['open']]}
+        pins = {f['pin'] for f in result['fields']}
+        if not pins or result.get('missing'):
+            pins = set(self.by_pin)
+        choices = {}
+        for pin in sorted(pins):
+            topic = self.by_pin[pin]['topic']
+            choices[pin] = [topic['title'], topic['section'], topic['definition']]
+        ticket = digest([query, choices, result['open']])
+        return dict(ticket=ticket, choices=choices, open=result['open'])
+
+    def settle(self, query, ticket, selection):
+        """Accept only exact, distinct offered pins for this question and catalogue."""
+        offer = self.offer(query)
+        if not offer or 'ticket' not in offer or ticket != offer['ticket']:
+            raise ValueError('No matching offer')
+        if (not isinstance(selection, list) or
+                any(not isinstance(k, str) or k not in offer['choices'] for k in selection)
+                or len(set(selection)) != len(selection)):
+            raise ValueError('Invalid selection')
+        if not selection:
+            return self.resolve(query)
+        answer = self._read(query, selection)
+        previous = self.resolve(query)
+        if previous.get('missing') and previous['fields']:
+            present = {(f['pin'], f['pointer']) for f in answer['fields']}
+            for field in previous['fields']:
+                if (field['pin'], field['pointer']) not in present:
+                    answer['fields'].append(field)
+            if {f['pin'] for f in previous['fields']} != set(selection):
+                answer['open'].append('Confirm the selected subject before attributing its fields to another.')
+        return answer
+
+    def _project(self, query, selected=None):
         result = dict(fields=[], open=[], alternatives=[])
-        if re.search(r'\b(my|our|this) (own )?(run|session|execution)\b', normalize(query)):
-            result['open'].append('Actual run needs its receipt. Documentation is insufficient.')
-            return result
-        plans = self.candidates(query)
+        plans = self.candidates(query, selected)
         if not plans:
             result['open'].append('No reliable subject. Use find/read or ask for the missing distinction.')
         if len(plans) > 1:
@@ -219,11 +338,25 @@ class Resolver:
         result['fields'] = list(selected.values())
         return result
 
+    def verify(self, questions, packet):
+        """Reconstruct the ordered projection and read every reference back."""
+        expected = self.batch(questions)
+        if digest(packet) != digest(expected):
+            raise ValueError('Packet differs from requested projection')
+        for question in packet['questions']:
+            for key, path in question['use']:
+                value = packet['sources'][key]['fields'][path]
+                if digest(value) != self.slice(key, path)['sha256']:
+                    raise ValueError('Source value differs from the pinned field')
+        return True
+
     def brief(self, questions):
         """One pre-inference payload for hosts that own initial context."""
         from luther import ROOT
+        packet = self.batch(questions)
+        self.verify(questions, packet)
         return dict(instructions=(ROOT.parent/'SKILL.md').read_text('utf-8'),
-                    evidence=self.batch(questions))
+                    evidence=packet)
 
     def batch(self, questions):
         """Project each unique field once. Index answers back to the caller's order."""
@@ -237,9 +370,9 @@ class Resolver:
                 key = field['pin']
                 source = sources.setdefault(key, dict(id=field['id'], title=field['title'],
                                                       status=field['status'], fields={}))
-                source['fields'][field['pointer']] = field['value']
+                source['fields'][field['pointer']] = deepcopy(field['value'])
                 refs.append([key, field['pointer']])
-            answers.append(dict(use=refs, open=result['open'], alternatives=result['alternatives']))
+            answers.append(dict(use=refs, **{k: v for k, v in result.items() if k != 'fields'}))
         return dict(sources=sources, questions=answers)
 
 COMMON = set('what when where which about have does were would should could someone before after actually your this that their these thing there every something project'.split())

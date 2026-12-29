@@ -66,6 +66,14 @@ To rebuild, use the [pinned Triple Hecate checkout](https://github.com/andyfunke
 
 From the repository root, run `python skills/luther/scripts/luther.py resolve "What inputs does horus.defer accept?"`. The result includes exact edition pins, field pointers, field digests, reasons for selection and unresolved requests. Pass an existing pin and a JSON pointer to `slice` for a direct read.
 
+### Checking the evidence packet
+
+For a compound question, read each named part with its own references. A field covers only the distinctions declared by the catalogue. A missing declaration leaves the duty open even if nearby text seems relevant. `brief` verifies the packet against the ordered questions before returning it. To check a saved batch again, send `{"questions":[...],"packet":{...}}` to `luther.py verify` on standard input.
+
+For unresolved cases the host can use the same bounded selection pattern as LoomGen. Run `python skills/luther/scripts/luther.py offer "question"`. A resolved question or a request for actual run evidence has no offer. For a compound request, follow only the unresolved parts. Otherwise the reply contains a ticket and a finite map of full pins to titles, sections and definitions. Use the original question to compare those meanings. Keep competing interpretations when they matter. The catalogue is available even when the question shares no words with it.
+
+Send `{"ticket":"...","selection":["full_pin"]}` on standard input to `python skills/luther/scripts/luther.py settle "question"`. The original question and current choices must still match the ticket. An empty array keeps the question open. Use the returned slices and respect remaining gaps. The ticket checks correspondence, confers no permissions and holds no execution state. The reader never calls a model or invokes a tool. A host can supply the one selection or leave it unresolved.
+
 For a host that already has the reader's questions, send a UTF-8 JSON array of strings to standard input of `python skills/luther/scripts/luther.py batch`. Use `brief` instead of `batch` to include the full skill instructions. Send the resulting JSON as context alongside those same questions in one inference request. Keep the questions in order. The host can keep find/read available for gaps. Example input:
 
 ```json

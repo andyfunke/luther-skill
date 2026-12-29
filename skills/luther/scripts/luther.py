@@ -152,18 +152,20 @@ def compare(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('op', choices=['brief','resolve','slice','batch','route','read','find','compare'])
+    parser.add_argument('op', choices=['offer','settle','verify','brief','resolve','slice','batch','route','read','find','compare'])
     parser.add_argument('value', nargs='?')
     parser.add_argument('pointer', nargs='?')
     args=parser.parse_args()
     try:
-        if args.op not in ('batch','brief') and args.value is None:
+        if args.op not in ('batch','brief','verify') and args.value is None:
             parser.error('Supply a value')
-        if args.op in ('resolve', 'batch', 'brief', 'slice'):
+        if args.op in ('resolve', 'batch', 'brief', 'slice', 'offer', 'settle', 'verify'):
             from evidence import Resolver
             engine = Resolver()
             if args.op == 'resolve':
                 out = engine.resolve(args.value)
+            elif args.op == 'offer':
+                out = engine.offer(args.value)
             elif args.op == 'slice':
                 if not args.pointer:
                     parser.error('Supply a JSON pointer')
@@ -171,7 +173,16 @@ def main():
             else:
                 import sys
                 questions = json.loads(sys.stdin.buffer.read().decode('utf-8-sig'))
-                out = engine.brief(questions) if args.op == 'brief' else engine.batch(questions)
+                if args.op == 'settle':
+                    if not isinstance(questions, dict) or set(questions) != {'ticket', 'selection'}:
+                        raise ValueError('Expected ticket and selection')
+                    out = engine.settle(args.value, questions['ticket'], questions['selection'])
+                elif args.op == 'verify':
+                    if not isinstance(questions, dict) or set(questions) != {'questions', 'packet'}:
+                        raise ValueError('Expected questions and packet')
+                    out = {'verified': engine.verify(questions['questions'], questions['packet'])}
+                else:
+                    out = engine.brief(questions) if args.op == 'brief' else engine.batch(questions)
         elif args.op=='route':
             out=route(args.value)
         elif args.op=='find':
