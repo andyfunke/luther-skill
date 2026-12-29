@@ -1,6 +1,6 @@
 # Constellation source
 
-[Upstream revision](https://github.com/andyfunke/constellation/tree/efe1c663959eb3a1cdd2b37b942f7efdced0a1ec) · [All tracked files](constellation.zip)
+[Upstream revision](https://github.com/andyfunke/constellation/tree/2275329334e45f330e559d2a4efa15a39b01d24c) · [All tracked files](constellation.zip)
 
 Read members by path with a ZIP reader. Start with README.md or the relevant implementation. Follow registered dependencies through skills/chiron-constellation/references/constellation-lock.json at their exact commits. The archive includes the public repository. The separately materialized Patron files stay in the authorized workspace.
 
