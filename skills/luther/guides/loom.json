@@ -1,0 +1,97 @@
+{
+  "topic": {
+    "id": "loom",
+    "title": "Jacquard\u2019s Loom",
+    "aliases": [
+      "Jacquard's Loom",
+      "Loom",
+      "local intelligence",
+      "local harness",
+      "Gemma",
+      "MacBook"
+    ],
+    "section": "RHA family",
+    "status": "Current development \u00b7 Incomplete",
+    "sources": [
+      "luther",
+      "loom",
+      "loom-workshop",
+      "loom-package",
+      "wrapper"
+    ],
+    "definition": "Jacquard\u2019s Loom is the desktop harness for building software with local AI in the RHA project. It brings the procedures described in Constellation into a project workspace. The goal is an end-to-end reliability rail from the original request through specification, generation, testing, correction and delivery. Development is ongoing and the complete shipping workflow is still under qualification.",
+    "procedure": "Create a project and open its chat. Select a model in Settings. State the required result. In the W1 workshop, \u201cTriple Hecate twice\u201d produces two expansions for inspection. \u201cJacquard the resultant\u201d writes a specification to project files. Run is a separate action. Check the runner supported by your build before commissioning execution.",
+    "example": "Suppose a local Gemma model proposes code that bills three duplex pages as three sheets. An approved specification can require two sheets and a 14-cent invoice. An independent check of the exported program can then expose the wrong call even if the individual functions pass.",
+    "sections": {
+      "What Loom adds to a local model": "A model can suggest a specification, test or implementation. The harness gives those proposals a project context, preserves the agreed requirements, and makes it possible to compare the resulting artifact with an independently expected outcome. A plausible reply alone cannot establish that a program is ready to ship.",
+      "Can I use it on a MacBook?": "Yes. The desktop workshop has a macOS source-build path. See MacBook installation below for commands and the distinction between running the desktop app and running a construction job.",
+      "Can I use my own model?": "Yes. The local provider accepts a compatible local model server. For example, load a suitable Gemma model in LM Studio. Use the local verification guide below to check the connection and test an output.",
+      "Current scope": "The public W1 documentation describes a single Python module for Run and export of larger specifications. Treat the scope of a later build as a separate question. Local inference, a completed build and a qualified deliverable each require their own evidence."
+    },
+    "related": [
+      "loom-mac",
+      "loom-local",
+      "constellation",
+      "workshop",
+      "factory",
+      "specgen",
+      "testgen",
+      "codegen",
+      "healing",
+      "delivery"
+    ],
+    "referenced_by": [
+      "constellation",
+      "workshop",
+      "factory",
+      "first-use",
+      "loom-mac",
+      "loom-local"
+    ],
+    "rails": [
+      "family"
+    ],
+    "relations": {
+      "loom-mac": "MacBook installation",
+      "loom-local": "verify local intelligence",
+      "constellation": "see also",
+      "workshop": "see also",
+      "factory": "see also",
+      "specgen": "see also",
+      "testgen": "see also",
+      "codegen": "see also",
+      "healing": "see also",
+      "delivery": "see also"
+    },
+    "key": "luther:af0267a2ce80e6f59377",
+    "revision": "b1243cd857c7a26312e43cc1ddcdf510cbfd1b9d8222c172484191e6f580daf0"
+  },
+  "url": "https://andyfunke.github.io/rha-luther/article-loom.html",
+  "sources": {
+    "luther": {
+      "title": "Luther workshop \u00b7 design discussion and illustrative cases",
+      "url": null,
+      "sha256": null
+    },
+    "loom": {
+      "title": "Loom desktop and local model instructions",
+      "url": "https://github.com/andyfunke/loom-harness/blob/d0fd052234f40ec1aabc6f9334895bf8247e704a/chat/README.md",
+      "sha256": null
+    },
+    "loom-workshop": {
+      "title": "Loom W1 workshop guide",
+      "url": "https://github.com/andyfunke/loom-harness/blob/d0fd052234f40ec1aabc6f9334895bf8247e704a/docs/WORKSHOP.md",
+      "sha256": null
+    },
+    "loom-package": {
+      "title": "Loom desktop build targets",
+      "url": "https://github.com/andyfunke/loom-harness/blob/d0fd052234f40ec1aabc6f9334895bf8247e704a/chat/package.json",
+      "sha256": null
+    },
+    "wrapper": {
+      "title": "constellation / skills/chiron-constellation/SKILL.md",
+      "url": "https://github.com/andyfunke/constellation/blob/067a809e9c0c0f7eceb391f26cf2ffb3ccec5912/skills/chiron-constellation/SKILL.md",
+      "sha256": "6d802ec4075b81f9b6a8403173a482e59faf33cdc704da77c8c892a97a646637"
+    }
+  }
+}

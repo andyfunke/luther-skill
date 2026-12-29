@@ -102,7 +102,7 @@ def find(query):
         t = record['topic']
         names = [' '.join(words(v)) for v in (t['id'], t['title'], *t['aliases'])]
         title = ' '.join(names)
-        body = ' '.join(words(' '.join([t['definition'], t['procedure'], t['example'],
+        body = ' '.join(words(' '.join([t['definition'],
                               *t.get('sections', {}).values(), json.dumps(t.get('transfers', []), ensure_ascii=False)])))
         if not all(q in (title + ' ' + body).split() for q in terms):
             continue

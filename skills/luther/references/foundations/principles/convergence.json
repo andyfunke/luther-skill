@@ -1,55 +1,21 @@
 {
   "topic": {
     "id": "convergence",
+    "key": "luther:ed2b1ed459b9a72b13c1",
+    "revision": "323c1c0ca75bc55a6a502d81590449aba30b9cd094cdc9e0b265dbaa138d9978",
     "title": "Convergence",
     "section": "Principles",
-    "status": "Doctrine",
     "definition": "The intended recipient experiences the required effect for this occurrence, under the approved conditions and with protected obligations intact.",
-    "procedure": "Bind the claim to an actual revision and observation. Check the result at its destination and trace it back to the source promise. Preserve any unmet duty even if the intermediate checks are green.",
-    "example": "Tests may establish a correct library while the installer loads an older copy. The library and the installed application have different convergence horizons.",
     "sources": [
       "night",
       "rubric"
     ],
-    "related": [
-      "recipient",
-      "horizon",
-      "gate6",
-      "receipt",
-      "rha-techno-charter",
-      "rha-techno-workshop",
-      "rha-techno-fidelity"
-    ],
-    "referenced_by": [
-      "principles",
-      "superlativity",
-      "coherence",
-      "recipient",
-      "delivery",
-      "rha-techno-charter",
-      "rha-techno-workshop",
-      "rha-techno-fidelity"
-    ],
-    "rails": [
-      "research"
-    ],
-    "key": "luther:ed2b1ed459b9a72b13c1",
     "aliases": [],
-    "relations": {
-      "recipient": "see also",
-      "horizon": "see also",
-      "gate6": "see also",
-      "receipt": "see also",
-      "rha-techno-charter": "RHA externalizes engineering reasoning into procedures that can exchange and examine each other’s work. The same decomposition can help a small model undertake more complex work and expose where an implementation diverges from the commission. Comparative gains require evidence.",
-      "rha-techno-workshop": "Workshop develops the specification itself. An unresolved choice returns to the authority that owns it.",
-      "rha-techno-fidelity": "Downstream artifacts can agree and still inherit the same upstream mistake. Trace the promise through to its recipient."
-    },
-    "revision": "323c1c0ca75bc55a6a502d81590449aba30b9cd094cdc9e0b265dbaa138d9978"
+    "status": "Doctrine"
   },
-  "url": "https://andyfunke.github.io/rha-luther/article-convergence.html",
   "sources": {
     "night": {
-      "title": "Patron Night Research · retained register",
+      "title": "Patron Night Research \u00b7 retained register",
       "url": null,
       "sha256": "e0d256ca470dc46439263f758817630d2220bd980a439156220f5c539f953598"
     },
@@ -58,5 +24,6 @@
       "url": "https://github.com/andyfunke/jacquard/blob/5fa4a938a9fd20f8580a6caa0361e348ca6b8fed/skills/jacquard/SKILL.md",
       "sha256": "3ec40a6eda252beed9461a3ae04ac444e75d704cf412da83d56fc9bbc17a8ef8"
     }
-  }
+  },
+  "url": "https://andyfunke.github.io/rha-luther/master.html#luther:ed2b1ed459b9a72b13c1@323c1c0ca75bc55a6a502d81590449aba30b9cd094cdc9e0b265dbaa138d9978"
 }

@@ -1,5 +1,7 @@
 # Luther
 
+The current edition uses [29 definitions](skills/luther/references/definitions.md). The [previous edition](https://github.com/andyfunke/luther-skill/tree/6de43461cf148c99d7e0a640d4ed0fcbbcaec5e9) preserves the wider catalogue.
+
 Luther is the companion app to [Constellation](https://github.com/andyfunke/constellation). It runs in your AI assistant and explains the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-luther/) using the work you already have open.
 
 ## Use Luther without installing anything
@@ -142,10 +144,12 @@ Ordinary reading requires no Python setup. The helper uses Python 3.10 or later 
 
 ```sh
 python skills/luther/scripts/luther.py route "All tests pass but we charged twice"
-python skills/luther/scripts/luther.py find "recipient effect"
+python skills/luther/scripts/luther.py find "convergence"
 python skills/luther/scripts/luther.py read archimedes
 python skills/luther/scripts/luther.py compare skills/luther/examples/comparison/dispatch.json
-python -B -m unittest discover -s tests
+python -B tools/build_glossary.py PATH_TO_EXPORTED_WIKI
 ```
 
 The comparison tool finds a smallest set of examples that separates the supplied predictions. It cannot establish that those predictions are true or that a reader has understood an explanation. The local helper makes no network requests and stores no conversations. Your assistant’s own privacy, permissions and memory settings still apply.
+
+The historical tests include contracts for the archived catalogue, such as 205 editions and two Loom versions. Run those against the linked previous revision.

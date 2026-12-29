@@ -25,7 +25,7 @@ def document():
     def read(path):
         return (SKILL / path).read_text(encoding="utf-8").rstrip()
     return "\n\n".join([INTRO.rstrip(), "## 1 · Teaching instructions · SKILL.md",
-                        read("SKILL.md"), "## 2 · Guided test · references/field-test.md",
+                        read("SKILL.md"), read("references/definitions.md"), "## 2 · Guided test · references/field-test.md",
                         read("references/field-test.md"), "## 3 · Experiment guide · references/experiments.md",
                         read("references/experiments.md")]) + "\n"
 

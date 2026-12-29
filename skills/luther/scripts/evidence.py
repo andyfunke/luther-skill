@@ -9,7 +9,7 @@ import re
 
 from quipu import branches, matches, normalize
 
-TEXT = ('definition', 'procedure', 'example')
+TEXT = ('definition',)
 
 
 def digest(value):
@@ -182,13 +182,7 @@ class Resolver:
             hits = [self.ids[k] for k in matched[0]['ids'][:2]]
         for key in dict.fromkeys(hits):
             topic = self.by_pin[key]['topic']
-            fields = {'definition'} if tags == {'definition'} else {'definition', 'procedure'}
-            if tags & {'example', 'limits', 'observed'} or re.search(r'\d', topic['example']):
-                fields.add('example')
-            ports = {PORTS[tag] for tag in tags & set(PORTS)
-                     if PORTS[tag].split('/')[-1] in topic.get('ports', {})}
-            if ports:
-                fields = ports | ({'definition'} if 'definition' in tags else set()) if not tags - set(PORTS) - {'definition'} else fields | ports
+            fields = {'definition'}
             if 'sources' in tags:
                 fields.add('sources')
             choices = [(key, field, {field}) for field in sorted(fields)]
