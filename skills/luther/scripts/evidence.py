@@ -338,9 +338,55 @@ class Resolver:
         result['fields'] = list(selected.values())
         return result
 
+    @staticmethod
+    def indexed(packet):
+        """Encode a canonical batch using zero-based positions local to this packet."""
+        result = deepcopy(packet)
+        sources = result['sources']
+        positions = {pin: i for i, pin in enumerate(sources)}
+        result['sources'] = [[pin, source] for pin, source in sources.items()]
+        for question in result['questions']:
+            for ref in question['use']:
+                ref[0] = positions[ref[0]]
+        return result
+
+    @staticmethod
+    def expand(packet):
+        """Decode a local table. Use verify to authenticate it against the questions."""
+        result = deepcopy(packet)
+        try:
+            table = result['sources']
+            if not isinstance(table, list):
+                raise ValueError('Expected an indexed packet')
+            sources = {}
+            for row in table:
+                if not isinstance(row, list) or len(row) != 2:
+                    raise ValueError('Invalid source row')
+                pin, source = row
+                if not isinstance(pin, str) or pin in sources:
+                    raise ValueError('Invalid or duplicate pin')
+                sources[pin] = source
+            for question in result['questions']:
+                for ref in question['use']:
+                    index, path = ref
+                    if type(index) is not int or not 0 <= index < len(table):
+                        raise ValueError('Invalid packet-local index')
+                    pin, source = table[index]
+                    if path not in source['fields']:
+                        raise ValueError('Unbound field')
+                    ref[0] = pin
+            result['sources'] = sources
+        except (KeyError, TypeError, IndexError) as exc:
+            raise ValueError('Malformed indexed packet') from exc
+        return result
+
     def verify(self, questions, packet):
         """Reconstruct the ordered projection and read every reference back."""
         expected = self.batch(questions)
+        if isinstance(packet, dict) and isinstance(packet.get('sources'), list):
+            if digest(packet) != digest(self.indexed(expected)):
+                raise ValueError('Indexed packet differs from requested projection')
+            packet = self.expand(packet)
         if digest(packet) != digest(expected):
             raise ValueError('Packet differs from requested projection')
         for question in packet['questions']:
