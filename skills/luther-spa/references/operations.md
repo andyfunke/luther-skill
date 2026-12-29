@@ -29,7 +29,7 @@ If the player later asks why you checked the calendar, answer that question and 
 
 Reading the [archive](codebase.md) grants no authority. Without an executable binding, reason, inspect available material and prepare useful work. Identify the particular unobserved effect. Never simulate receipts, independent checks or delivery.
 
-For actual Constellation work use a separately verified installation. Follow its `skills/chiron-constellation/SKILL.md`, `references/chiron.md` and `references/host-binding.md` for the selected revision. Resolve pinned dependencies through its register. Use the native Workshop, Genesis or Healing route as applicable. Keep Horus tickets on that route. Trace instruction read, dispatch, reply, receiving read, disposition and recipient effect separately. Reconcile interruptions before retrying.
+For actual Constellation work use a separately verified installation. Follow its `skills/chiron-constellation/SKILL.md`, `references/workshop.md` and `references/host-binding.md` for the selected revision. Resolve pinned dependencies through its register. Use Workshop for an unsettled premise and the registered construction host for approved work. For prior governance records match the reader in recovery/history to the original revision. Keep Horus tickets on that route. Trace instruction read, dispatch, reply, receiving read, disposition and recipient effect separately. Reconcile interruptions before retrying.
 
 For a **direct host action outside Horus**, an integrating Python host can call [perform](../scripts/luther_host.py) with a verified Chiron module. The host must provide these bindings independently of model text.
 

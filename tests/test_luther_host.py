@@ -28,13 +28,11 @@ class HostTest(unittest.TestCase):
         root.mkdir()
         cls.addClassCleanup(shutil.rmtree, root)
         with ZipFile(SKILL / "references/constellation.zip") as archive:
-            for name in ("scripts/chiron.py", "scripts/governor.py", "scripts/governer.pin",
-                         "references/constellation-lock.json", "references/universe-template.json"):
-                target = root / name
-                target.parent.mkdir(exist_ok=True)
-                target.write_bytes(archive.read("skills/chiron-constellation/" + name))
-        with patch.dict(sys.modules, governor=load(root / "scripts/governor.py")):
-            cls.chiron = load(root / "scripts/chiron.py")
+            name = "scripts/chiron.py"
+            target = root / name
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(archive.read("skills/chiron-constellation/" + name))
+        cls.chiron = load(target)
         cls.host = load(SKILL / "scripts/luther_host.py")
 
     def setUp(self):
