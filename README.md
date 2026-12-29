@@ -2,7 +2,7 @@
 
 The current edition uses [29 definitions](skills/luther/references/definitions.md). The [previous edition](https://github.com/andyfunke/luther-skill/tree/6de43461cf148c99d7e0a640d4ed0fcbbcaec5e9) preserves the wider catalogue.
 
-Luther is the companion app to [Constellation](https://github.com/andyfunke/constellation). It runs in your AI assistant and explains the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-luther/) using the work you already have open.
+Luther is the companion app to [Constellation](https://github.com/andyfunke/constellation). It runs in your AI assistant and explains the [Recursive Healing Algorithm (RHA)](https://andyfunke.github.io/rha-wiki/) using the work you already have open.
 
 ## Use Luther without installing anything
 
@@ -28,9 +28,9 @@ Ask Luther about a test, a design decision, or a result you didn’t expect. For
 
 To build software from an approved Jacquard specification, follow the [Constellation installation and build instructions](https://github.com/andyfunke/constellation#constellation). Its `chiron-constellation` skill coordinates the build, from generating tests and code through checking and delivering the assembled software.
 
-[Read the compendium](https://andyfunke.github.io/rha-luther/) · [Inspect the skill](skills/luther/SKILL.md) · [Browse the subject index](skills/luther/references/index.md) · [Download the repository](https://github.com/andyfunke/luther-skill/archive/refs/heads/main.zip)
+[Read the compendium](https://andyfunke.github.io/rha-wiki/) · [Inspect the skill](skills/luther/SKILL.md) · [Browse the subject index](skills/luther/references/index.md) · [Download the repository](https://github.com/andyfunke/luther-skill/archive/refs/heads/main.zip)
 
-[Jacquard’s Loom](https://andyfunke.github.io/rha-luther/article-loom.html) is a separate desktop app still in development.
+[Jacquard’s Loom](https://andyfunke.github.io/rha-wiki/article-loom.html) is a separate desktop app still in development.
 
 ## Walk through a real test
 
@@ -100,7 +100,7 @@ Consider a print shop whose automated billing checks all pass.
 >
 > **Luther** — Then check what the billing function received. Both 2 and 3 are valid integer inputs. If the caller passed the original page count instead of the calculated sheet count, each function can pass its own tests while the customer gets the wrong bill. A one-page order hides the difference. Run the three-page order through the actual caller.
 
-The reader’s correction settles the specification question. The assistant can now move directly to the handoff between components. The same exchange introduces [SpecGen](https://andyfunke.github.io/rha-luther/article-specgen.html), [discrimination](https://andyfunke.github.io/rha-luther/article-discriminate.html) and [composition](https://andyfunke.github.io/rha-luther/article-gate4.html) through one decision.
+The reader’s correction settles the specification question. The assistant can now move directly to the handoff between components. The same exchange introduces [SpecGen](https://andyfunke.github.io/rha-wiki/article-specgen.html), [discrimination](https://andyfunke.github.io/rha-wiki/article-discriminate.html) and [composition](https://andyfunke.github.io/rha-wiki/article-gate4.html) through one decision.
 
 You can ask for a shorter explanation, challenge an assumption, pursue a side question or change the objective. Luther treats progress as a change in what you can distinguish, explain or apply. You choose when the question is settled.
 
@@ -136,7 +136,7 @@ The assistant uses these procedures within the skill. No separate Patron install
 | [Examples](skills/luther/examples) | [Worked conversations](skills/luther/examples/dialogue/conversations.md) and a [finite comparison](skills/luther/examples/comparison/comparison.md) |
 | [Scripts](skills/luther/scripts) and [tests](tests) | Optional local lookup, comparison and package checks |
 
-Each reference record retains its subject identity, original status, source references, related topics and public article URL. The [bundled snapshot](https://github.com/andyfunke/rha-luther/tree/be3c285af46890f679afa2f993d996c9a5452a54) is fixed. The online compendium can evolve independently.
+Each reference record retains its subject identity, original status, source references, related topics and public article URL. The [bundled snapshot](https://github.com/andyfunke/rha-wiki/tree/be3c285af46890f679afa2f993d996c9a5452a54) is fixed. The online compendium can evolve independently.
 
 ## Optional local tools
 
