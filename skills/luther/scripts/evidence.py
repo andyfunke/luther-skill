@@ -92,6 +92,26 @@ class Resolver:
         return dict(id=t['id'], pin=key, title=t['title'], pointer=pointer, status=t['status'],
                     sha256=digest(value), value=value)
 
+    def definition_name(self, query):
+        """Recognize a whole catalogue name, leaving other qualifications intact."""
+        clean = normalize(query)
+        if clean in self.names:
+            return clean
+        match = re.fullmatch(
+            r'(?:please |can you |could you )?(?:define|explain|what is|what are) (.+)',
+            clean)
+        if not match:
+            return None
+        phrase = match[1]
+        for tail in ('', ' in rha', ' to me'):
+            if not phrase.endswith(tail):
+                continue
+            name = phrase.removesuffix(tail)
+            for candidate in (name, re.sub(r'^(?:the|a|an) ', '', name)):
+                if candidate in self.names:
+                    return candidate
+        return None
+
     def rank(self, query):
         """Return exact aliases first, otherwise score discriminating words."""
         if query in self.by_pin:
@@ -99,7 +119,7 @@ class Resolver:
         if query.startswith('luther:'):
             raise ValueError('Unknown key or stale edition')
         clean = normalize(query)
-        phrase = re.sub(r'^(?:define|explain|what is|what are) (?:the |a |an )?', '', clean)
+        phrase = self.definition_name(query)
         if phrase in self.names:
             return sorted(self.names[phrase]), True
         named = set()
@@ -126,6 +146,9 @@ class Resolver:
     def candidates(self, query):
         """Keep distinct readings. A shared tag never joins two different subjects."""
         hits, exact = self.rank(query)
+        if self.definition_name(query) and not query.startswith('luther:'):
+            return [(self.by_pin[key]['topic']['title'], [(key, 'definition', {'definition'})],
+                     {'definition'}) for key in hits]
         tags = self.spots(query)
         matched = matches(self.nodes, query)
         typed = [n for n in matched if n['fields']]
@@ -139,11 +162,6 @@ class Resolver:
             choices = [(self.ids[k], field, set(labels)) for k, field, labels in node['fields']]
             available = set.union(*(labels for _, _, labels in choices))
             obligations = available - OPTIONAL
-            if (tags == {'definition'} and exact and len(hits) == 1
-                     and re.sub(r'^(define|what is) (an? |the )?', '', normalize(query)) in self.names):
-                available_defs = [labels for _, field, labels in choices if field == 'definition']
-                if available_defs:
-                    obligations = set.union(*available_defs)
             obligations |= tags & available
             plans.append((node['path'][-2], choices, obligations))
         if plans:
