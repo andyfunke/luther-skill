@@ -54,3 +54,13 @@ class Indices(unittest.TestCase):
             else:
                 table[0][1]['fields'].clear()
             self.assertRaises(ValueError, r.verify, qs, bad)
+
+    def test_brief_uses_one_pin_for_repeated_fields(self):
+        r = self.reader
+        qs = ['What is Horus?'] * 4
+        packet = r.brief(qs)['evidence']
+        self.assertIsInstance(packet['sources'], list)
+        self.assertEqual(len(packet['sources']), 1)
+        self.assertEqual(json.dumps(packet).count(packet['sources'][0][0]), 1)
+        self.assertEqual(r.expand(packet), r.batch(qs))
+        self.assertTrue(all(q['use'] == [[0, '/topic/definition']] for q in packet['questions']))

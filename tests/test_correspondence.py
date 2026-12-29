@@ -20,6 +20,8 @@ class Correspondence(unittest.TestCase):
         self.assertEqual(len(pins), 2)
         for order in (pins, pins[::-1], ['loom', 'loom']):
             packet = json.loads(json.dumps(r.brief(order)['evidence']))
+            self.assertTrue(r.verify(order, packet))
+            packet = r.expand(packet)
             self.assertEqual(set(packet['sources']), set(pins))
             for question, item in zip(order, packet['questions']):
                 self.assertEqual({ref[0] for ref in item['use']},

@@ -399,7 +399,7 @@ class Resolver:
     def brief(self, questions):
         """One pre-inference payload for hosts that own initial context."""
         from luther import ROOT
-        packet = self.batch(questions)
+        packet = self.indexed(self.batch(questions))
         self.verify(questions, packet)
         return dict(instructions=(ROOT.parent/'SKILL.md').read_text('utf-8'),
                     evidence=packet)

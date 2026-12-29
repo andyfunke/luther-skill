@@ -103,8 +103,8 @@ class Slicing(unittest.TestCase):
     def test_named_context(self):
         packet = self.engine.brief(['What do you call credit for a file that already existed?'])
         self.assertIn('instructions', packet)
-        source = next(iter(packet['evidence']['sources'].values()))
+        key, source = packet['evidence']['sources'][0]
         self.assertEqual(source['title'], 'Exoconvergence')
         self.assertEqual(source['id'], 'exo')
-        self.assertEqual(self.engine.slice(next(iter(packet['evidence']['sources'])),
+        self.assertEqual(self.engine.slice(key,
                                            '/topic/title')['value'], source['title'])
