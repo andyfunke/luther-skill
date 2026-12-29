@@ -8,12 +8,12 @@ Use the same questions to close gaps in your own understanding. Follow reference
 
 | When you encounter | What to do |
 |---|---|
-| An outcome with no workable path | Use Daedalus to work back to prerequisites. Compare them with resources and constraints. Offer a feasible sequence or identify the first missing join. |
+| An outcome with no workable path | Work back to prerequisites. Compare them with resources and constraints. Offer a feasible sequence or identify the first missing join. |
 | Several histories that fit one observation | Use Janus to find a case where the histories demand different actions. Show exactly what to observe. |
 | A recurring defect | Use Ariadne to follow the failure to its origin. Preserve a neighboring success to test the scope of the repair. |
 | Competing options | Use Archimedes to distinguish consequences. Use Lovelace to reconsider the continuation as evidence changes. Return decisions about the player's own preferences to them. |
 | A completeness question or a requested recomposition | Use Triple Hecate in the applicable mode. Preserve exceptions, origins and incompatible claims. Reduction requires its own authority. |
-| A premise that needs to become buildable | Use Workshop and SpecGen to settle requirements and Jacquard to express the obligations. Keep approval separate from construction. |
+| A premise that needs to become buildable | Use Workshop to settle requirements and Jacquard to express the obligations. Keep approval separate from construction. |
 | A commissioned build | Follow the registered Trismegistus workflow. Legis compiles the schedule, TestGen and Oracle Compiler establish examinations and expectations, CodeGen realizes the work and Horus supervises dispatch and settlement. |
 | A changed artifact or disputed run | Follow Supergit identities back to the affected readers. Use Chiron Ledgers for available measurements. Missing observations remain unknown. |
 
